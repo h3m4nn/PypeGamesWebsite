@@ -177,7 +177,7 @@ div.giveaway-clickable:hover {
 
 .box p {
   color:white;
-  font-size: clamp( 10px, 1vw,100px);
+  font-size: clamp( 10px, 0.8vw,100px);
 
 }
 
