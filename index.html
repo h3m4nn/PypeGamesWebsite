@@ -1,337 +1,708 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
 
-  <title>PypeGames</title>
+  <title>PypeGames – Indie game studio · Animal Clicking &amp; Polybomber</title>
+  <meta name="description" content="PypeGames is an indie game studio from Bavaria. Our games: The Talkies (multiplayer movie dubbing in your browser), Animal Clicking (free demo on Steam) and Polybomber.">
+  <link rel="canonical" href="https://pypegames.com/">
+  <meta name="theme-color" content="#021417">
+  <meta name="color-scheme" content="dark">
 
-  <!-- Icons -->
-  <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg" />
-  <link rel="shortcut icon" href="/icon/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="PypeGames" />
-  <meta name="description" content="Small Indie Game Studio focused on bringing fun back into games." />
+  <link rel="icon" type="image/svg+xml" href="icon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="icon/favicon-96x96.png">
+  <link rel="shortcut icon" href="icon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png">
+  <link rel="manifest" href="icon/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="PypeGames">
+
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="PypeGames">
-  <!-- css -->
-  <link rel="manifest" href="/icon/site.webmanifest" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="styles.css" rel="stylesheet" >
+  <meta property="og:url" content="https://pypegames.com/">
+  <meta property="og:title" content="PypeGames – Indie games from Bavaria">
+  <meta property="og:description" content="The Talkies, Animal Clicking and Polybomber.">
+  <meta property="og:image" content="https://pypegames.com/assets/img/og/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The PypeGames logo above a teal mountain lake at night, next to Animal Clicking key art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@PypeGames">
 
+  <link rel="preload" href="assets/fonts/noto-sans-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero/sky-1920.webp"
+        imagesrcset="assets/img/hero/sky-1280.webp 1280w, assets/img/hero/sky-1920.webp 1920w, assets/img/hero/sky-2560.webp 2560w"
+        imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/mountains-1920.webp"
+        imagesrcset="assets/img/hero/mountains-1280.webp 1280w, assets/img/hero/mountains-1920.webp 1920w, assets/img/hero/mountains-2560.webp 2560w"
+        imagesizes="100vw" fetchpriority="high">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/talkies.css">
+  <link rel="stylesheet" href="assets/css/ac.css">
+  <link rel="stylesheet" href="assets/css/pb.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/systems.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://pypegames.com/#studio",
+        "name": "PypeGames UG (haftungsbeschränkt)",
+        "alternateName": "PypeGames",
+        "url": "https://pypegames.com/",
+        "logo": "https://pypegames.com/icon/web-app-manifest-512x512.png",
+        "email": "info@pypegames.com",
+        "address": { "@type": "PostalAddress", "addressRegion": "Bayern", "addressCountry": "DE" },
+        "sameAs": [
+          "https://store.steampowered.com/developer/PypeGames",
+          "https://www.youtube.com/@pypegames",
+          "https://www.tiktok.com/@pypegames",
+          "https://x.com/PypeGames",
+          "https://www.reddit.com/user/PypeGames/",
+          "https://www.twitch.tv/pypegames",
+          "https://www.patreon.com/c/PypeGames",
+          "https://discord.gg/zQXKJnZzwy"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pypegames.com/#website",
+        "url": "https://pypegames.com/",
+        "name": "PypeGames",
+        "publisher": { "@id": "https://pypegames.com/#studio" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "The Talkies",
+        "url": "https://talkies.pypegames.com/",
+        "description": "Pick a movie scene. Mute it. Dub it yourselves. Watch the disaster together.",
+        "genre": ["Party", "Multiplayer"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "playMode": "MultiPlayer",
+        "author": { "@id": "https://pypegames.com/#studio" },
+        "publisher": { "@id": "https://pypegames.com/#studio" }
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Animal Clicking",
+        "url": "https://store.steampowered.com/app/4646290/Animal_Clicking/",
+        "description": "A cute, cozy island builder that blends farming, automation and resource management with the addictive gameplay loop of clicker games.",
+        "genre": ["Clicker", "Farming", "Cozy", "Sandbox"],
+        "gamePlatform": "PC",
+        "applicationCategory": "Game",
+        "playMode": "SinglePlayer",
+        "author": { "@id": "https://pypegames.com/#studio" },
+        "publisher": { "@id": "https://pypegames.com/#studio" }
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Polybomber",
+        "url": "https://store.steampowered.com/app/3992660/Polybomber/",
+        "description": "Drop bombs. Survive. Extract. Upgrade. Repeat. A fast-paced arcade game packed with increasingly chaotic polygon battles.",
+        "genre": ["Arcade", "Roguelike", "Deckbuilder"],
+        "gamePlatform": "PC",
+        "applicationCategory": "Game",
+        "playMode": "SinglePlayer",
+        "author": { "@id": "https://pypegames.com/#studio" },
+        "publisher": { "@id": "https://pypegames.com/#studio" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <!-- Background -->
-  <div class="background-layer"></div>
-  <div class="mountain-layer"></div>
-  <!-- Hero/title image section -->
-  <div class="hero">
-    <div class="title">
-      <img src="images/Title.png" alt="Title" class="title-image" />
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== sprite ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sys-sprite" aria-hidden="true" focusable="false">
+<symbol id="i-steam" viewBox="0 0 24 24"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol><!-- Steam (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><!-- Discord (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><!-- YouTube (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><!-- TikTok (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol><!-- X (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-reddit" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></symbol><!-- Reddit (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol><!-- Twitch (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-patreon" viewBox="0 0 24 24"><path fill="currentColor" d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></symbol><!-- Patreon (Simple Icons 13.21.0, CC0) -->
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.6 4.7C7.8 4.2 7 4.7 7 5.6v12.8c0 .9.8 1.4 1.6.9l10.1-6.4c.7-.4.7-1.4 0-1.8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="4.5" width="4" height="15" rx="1.2"/><rect fill="currentColor" x="14" y="4.5" width="4" height="15" rx="1.2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.7-4.9-9.6-9.7C1 7.7 3.3 4 7 4c2.2 0 3.7 1.3 5 3 1.3-1.7 2.8-3 5-3 3.7 0 6 3.7 4.6 7.3C19.7 16.1 12 21 12 21z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.7l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5 10-11"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4h10v5a5 5 0 0 1-10 0z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 6H4.5v1.5A3.5 3.5 0 0 0 7.6 11M17 6h2.5v1.5a3.5 3.5 0 0 1-3.1 3.5M12 14v6M8 20h8"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x="3" y="4" width="18" height="16" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 9l3 3-3 3M12.5 15H17"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7.5l8 5.5 8-5.5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.19 4.21 L10.59 1.49 L13.41 1.49 L13.81 4.21 L16.23 5.21 L18.43 3.57 L20.43 5.57 L18.79 7.77 L19.79 10.19 L22.51 10.59 L22.51 13.41 L19.79 13.81 L18.79 16.23 L20.43 18.43 L18.43 20.43 L16.23 18.79 L13.81 19.79 L13.41 22.51 L10.59 22.51 L10.19 19.79 L7.77 18.79 L5.57 20.43 L3.57 18.43 L5.21 16.23 L4.21 13.81 L1.49 13.41 L1.49 10.59 L4.21 10.19 L5.21 7.77 L3.57 5.57 L5.57 3.57 L7.77 5.21ZM12 8.70a3.3 3.3 0 1 0 0.001 0Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-sound-on" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/></symbol>
+<symbol id="i-sound-off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="16" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="9" cy="8" r="3.5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M18.5 14.6a6.5 6.5 0 0 1 3 5.4"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M10.5 4.5Q11.6 12.4 19 13.5Q11.6 14.6 10.5 22.5Q9.4 14.6 2 13.5Q9.4 12.4 10.5 4.5z"/><path fill="currentColor" d="M18.5 1.5Q18.9 4.1 21.5 4.5Q18.9 4.9 18.5 7.5Q18.1 4.9 15.5 4.5Q18.1 4.1 18.5 1.5z"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 8.5h7a2 2 0 0 1 2 2V14a5.5 5.5 0 0 1-11 0v-3.5a2 2 0 0 1 2-2z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 8.5V8a3 3 0 0 1 6 0v.5M12 12v7.4M6.5 12.5H3M21 12.5h-3.5M6.8 16.5l-3 1.5M17.2 16.5l3 1.5M7 9.5 4.5 7.5M17 9.5l2.5-2"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v6.2l-5.4 9.3A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.5L14 9.2V3M7.3 15h9.4"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20l9.5-9.5M15.5 8.5L17 7M18 2.5v3M16.5 4h3M20.5 9.5v2M19.5 10.5h2M9.5 3.5v2M8.5 4.5h2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5c3 2 4.5 5.2 4.5 9.5v4h-9v-4c0-4.3 1.5-7.5 4.5-9.5z"/><circle fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="9.5" r="1.6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.5l-3 3V19h3M16.5 12.5l3 3V19h-3M10.5 19.5 12 22l1.5-2.5"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 0 1 14.5-6M18 2v4h-4M20.5 12A8.5 8.5 0 0 1 6 18M6 22v-4h4"/></symbol>
+</svg>
+
+<!-- ===== nav ===== -->
+<header class="nav nav--compact">
+  <nav class="nav__primary" aria-label="Main">
+    <ul class="nav__links" role="list">
+      <li><a class="nav__link" href="#talkies"><span class="nav__the">The&nbsp;</span>Talkies</a></li>
+      <li><a class="nav__link" href="#animal-clicking">Animal Clicking</a></li>
+      <li><a class="nav__link" href="#polybomber">Polybomber</a></li>
+      <li><a class="nav__link" href="#community">Community</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== hero ===== -->
+<section id="start" class="world hero" data-world="0" aria-labelledby="hero-title" data-js="hero" data-fest="before" data-gizmo="Scene.TitleScreen (World 0)">
+
+  <!-- ===== Scene: sky, stars, mountains + lake (decorative layers, back to front) ===== -->
+  <div class="hero__scene" aria-hidden="true">
+    <div class="hero__layer hero__layer--sky" data-js="hero-sky">
+      <img class="hero__img" src="assets/img/hero/sky-1920.webp"
+           srcset="assets/img/hero/sky-1280.webp 1280w, assets/img/hero/sky-1920.webp 1920w, assets/img/hero/sky-2560.webp 2560w"
+           sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+    </div>
+    <canvas class="hero__stars" data-js="hero-stars" width="1" height="1" data-gizmo="Sky.Stars (ParticleSystem)"></canvas>
+    <div class="hero__layer hero__layer--mountains" data-js="hero-mountains" data-gizmo="Env.Mountains (ParallaxLayer)">
+      <img class="hero__img" src="assets/img/hero/mountains-1920.webp"
+           srcset="assets/img/hero/mountains-1280.webp 1280w, assets/img/hero/mountains-1920.webp 1920w, assets/img/hero/mountains-2560.webp 2560w"
+           sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+      <span class="hero__glints">
+        <span class="hero__glint"></span><span class="hero__glint"></span><span class="hero__glint"></span>
+        <span class="hero__glint"></span><span class="hero__glint"></span><span class="hero__glint"></span>
+        <span class="hero__glint"></span><span class="hero__glint"></span><span class="hero__glint"></span>
+      </span>
+    </div>
+    <div class="hero__seam"></div>
+  </div>
+
+  <div class="hero__fx" data-js="hero-fx" aria-hidden="true"></div>
+
+  <!-- ===== Title + start menu ===== -->
+  <div class="hero__inner wrap">
+    <div class="hero__logo" data-js="hero-logo" data-gizmo="Studio.Logo (GearDrive)">
+      <div class="hero__rise">
+        <span class="hero__sun" aria-hidden="true"></span>
+        <h1 class="hero__title" id="hero-title">
+          <img class="hero__letters" src="assets/img/brand/logo-letters.webp"
+               srcset="assets/img/brand/logo-letters-640.webp 640w, assets/img/brand/logo-letters.webp 2223w"
+               sizes="(min-width: 1264px) 1200px, 94vw" width="2223" height="426" alt="PypeGames" fetchpriority="high">
+          <span class="hero__spin" data-js="hero-spin"><img class="hero__gear" src="assets/img/brand/logo-gear.webp"
+               srcset="assets/img/brand/logo-gear-640.webp 640w, assets/img/brand/logo-gear.webp 2223w"
+               sizes="(min-width: 1264px) 1200px, 94vw" width="2223" height="426" alt=""></span>
+        </h1>
+        <button class="hero__gear-btn" type="button" data-js="hero-gear" aria-label="Spin the gear" hidden></button>
+      </div>
+      <p class="hero__sub hero__sub--short">Indie games from Bavaria</p>
+    </div>
+
+    <div class="hero__copy hero__games" id="games">
+      <h2 class="hud-title" id="games-title"><span>Our games</span></h2>
+      <ul class="pg-games" role="list" aria-labelledby="games-title">
+        <li>
+          <a class="pg-game pg-game--tk" href="#talkies">
+            <span class="pg-game__art" aria-hidden="true"><img src="assets/img/covers/cover-talkies-640.webp" srcset="assets/img/covers/cover-talkies-640.webp 640w, assets/img/covers/cover-talkies-1280.webp 1280w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 30vw, 44vw" width="640" height="360" alt="" decoding="async"></span>
+            <span class="pg-game__name">The Talkies</span>
+            <span class="pg-game__sub">Dub movie scenes with your friends</span>
+          </a>
+        </li>
+        <li>
+          <a class="pg-game pg-game--ac" href="#animal-clicking">
+            <span class="pg-game__art" aria-hidden="true"><img src="assets/img/ac/ac-main-616.webp" srcset="assets/img/ac/ac-main-616.webp 616w, assets/img/ac/ac-main-1232.webp 1232w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 30vw, 44vw" width="616" height="353" alt="" decoding="async"></span>
+            <span class="pg-game__name">Animal Clicking</span>
+            <span class="pg-game__sub">Cozy island builder meets clicker</span>
+          </a>
+        </li>
+        <li>
+          <a class="pg-game pg-game--pb" href="#polybomber">
+            <span class="pg-game__art" aria-hidden="true"><img src="assets/img/covers/cover-polybomber-640.webp" srcset="assets/img/covers/cover-polybomber-640.webp 640w, assets/img/covers/cover-polybomber-1280.webp 1280w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 30vw, 44vw" width="640" height="360" alt="" decoding="async"></span>
+            <span class="pg-game__name">Polybomber</span>
+            <span class="pg-game__sub">Fast arcade chaos with polygons</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
-  <!-- Scrollable content -->
-  <div class="container-fluid content-section" style="margin:0;width:100%;">
-    <div class="row spacer"></div>
 
-    <!-- Upcoming release -->
-    <div class="row">
-      <div class="d-flex align-items-start justify-content-center box">
-        <div class="right-content d-flex flex-column align-items-center" style="margin-bottom: 0;">
-          <img src="images/UpcomingGame.png" alt="Placeholder Image" class="mb-3" style="width: 100%; margin: 0px !important;">
-        </div>
-        <div class="d-flex flex-column left-content" style="align-items: center;">
-          <h1 style="align-content: center; margin: 5% 0% 1%; color:white; font-size: clamp(19px, 2vw, 100px);"><b>Upcoming Release:</b> Animal Clicking</h1>
-          <a href="https://store.steampowered.com/app/4646290/Animal_Clicking/" class="steam-btn" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-steam" style="margin-right:10px"></i>
-            <b>Wishlist on Steam</b>
-          </a>
-        </div>
-      </div>
-    </div>
+  <a class="hero__scroll hero__scroll--down" href="#talkies" data-js="hero-start"><span>Show more</span><svg class="icon hero__start-icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
 
-    <div class="row halfspacer"></div>
+</section>
 
-    <!-- Giveaway 
-    <a href="newsletter.html" class="giveaway-link" style="text-decoration: none; color: inherit;">
-      <div class="row">
-        <div class="d-flex align-items-start justify-content-center box giveaway-clickable" style="cursor: pointer;">
-          <div class="left-content d-flex flex-column align-items-center" style="margin-bottom: 0;">
-            <h1 style="align-content: center; margin: 5% 0%; color:white; font-size: clamp(19px, 2vw, 100px);"><b>Giveaway</b> [Click here]</h1>
-            <p style="text-align: center;">Subscribe to our newsletter to join the giveaway for <br>1 of 10 Steam-Keys (Polybomber Early-Access)</p>
+<!-- ===== talkies ===== -->
+<section id="talkies" class="world tk" aria-labelledby="tk-title">
+  <div class="tk__curtain tk__curtain--l" aria-hidden="true"></div>
+  <div class="tk__curtain tk__curtain--r" aria-hidden="true"></div>
+  <div class="tk-marquee" data-js="tk-marquee" aria-hidden="true"></div>
+
+  <div class="wrap tk__inner">
+    <header class="tk__head">
+      <div class="tk-band" data-js="tk-band" data-side="left" aria-hidden="true">
+        <div class="tk-band__trip" data-js="tk-band-trip">
+          <div class="tk-band__float">
+            <img class="tk-band__img is-on" data-band="jazz" src="assets/img/talkies/band-jazz-480.webp"
+                 srcset="assets/img/talkies/band-jazz-480.webp 480w, assets/img/talkies/band-jazz-760.webp 760w"
+                 sizes="(min-width: 1280px) 380px, 240px" width="480" height="272" alt="" loading="lazy" decoding="async">
+            <img class="tk-band__img" data-band="blues" src="assets/img/talkies/band-blues-480.webp"
+                 srcset="assets/img/talkies/band-blues-480.webp 480w, assets/img/talkies/band-blues-760.webp 760w"
+                 sizes="(min-width: 1280px) 380px, 240px" width="480" height="272" alt="" loading="lazy" decoding="async">
           </div>
-          <div class="d-flex flex-column right-content" style="align-items: center;">
-            <img style="width:100%;" src="images/Giveaway_Steam.png" alt="Steam Giveaway">
-          </div>
+          <div class="tk-band__fx" data-js="tk-band-fx"></div>
         </div>
       </div>
-    </a>
-    
-    <div class="row spacer"></div>
-    -->
-    <!-- Animal Clicking -->
-    <div class="row">
-      <div class="video-container d-flex align-items-start justify-content-center box">
-        <div class="left-content d-flex flex-column align-items-center">
-          <iframe src="https://www.youtube.com/embed/2OT69acXE9U" frameborder="0" allowfullscreen></iframe>
-          <div class="d-flex justify-content-between" style="padding: 0; margin: 5px 0 0 0;">
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/ac/AnimalClicking_Picture_1.png" class="img-fluid" alt="Animal Clicking Gameplay Click">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/ac/AnimalClicking_Picture_2.png" class="img-fluid" alt="Animal Clicking Buildmode">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/ac/AnimalClicking_Picture_3.png" class="img-fluid" alt="Animal Clicking Animals">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/ac/AnimalClicking_Picture_4.png" class="img-fluid" alt="Animal Clicking Rocket Launch">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/ac/AnimalClicking_Picture_5.png" class="img-fluid" alt="Animal Clicking Advanced Clicking">
-            </div>
-          </div>
-          <div class="d-flex justify-content-between" style="padding: 0; margin: 0;">
-            <div class="d-flex flex-column align-items-center image-wrapper-small">
-              <img src="images/ac/AnimalClicking_Picture_1.png" class="img-fluid" alt="Animal Clicking Gameplay Click">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper-small">
-              <img src="images/ac/AnimalClicking_Picture_2.png" class="img-fluid" alt="Animal Clicking Buildmode">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper-small">
-              <img src="images/ac/AnimalClicking_Picture_3.png" class="img-fluid" alt="Animal Clicking Animals">
-            </div>
-          </div>
-        </div>
-        <div class="d-flex flex-column align-items-center right-content">
-          <img src="images/ac/AnimalClickingLogo.png" alt="Animal Clicking Logo" class="mb-3" style="width: 95%; margin-left:5%">
-          <div class="flexspacer"></div>
-          <p style="width: 90%; text-align: justify; margin:0; ">Animal Clicking is a cute, cozy island builder that blends farming, automation, and resource management with the addictive gameplay loop of clicker games into a completely new sandbox experience.</p>
-          <div class="container" style="padding: 0; margin: 1vw 0 0 2vw;">
-            <div class="tag-box">Single Player</div>
-            <div class="tag-box">Clicker</div>
-            <div class="tag-box">Farming</div>
-            <div class="tag-box">Cozy</div>
-            <div class="tag-box">Sandbox</div>
-          </div>
-          <a href="https://store.steampowered.com/app/4646290/Animal_Clicking/" class="steam-btn" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-steam" style="margin-right:10px"></i>
-            <b>Wishlist on Steam</b>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="row spacer"></div>
-
-    <!-- Polybomber -->
-    <div class="row">
-      <div class="video-container d-flex align-items-start justify-content-center box">
-        <div class="left-content d-flex flex-column align-items-center">
-          <iframe src="https://www.youtube.com/embed/8sXokOLeznY" frameborder="0" allowfullscreen></iframe>
-          <div class="d-flex justify-content-between" style="padding: 0; margin: 5px 0 0 0;">
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/pb/Polybomber_Picture_1.png" class="img-fluid" alt="Polybomber Title Screen">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/pb/Polybomber_Picture_2.png" class="img-fluid" alt="Polybomber Gameplay">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/pb/Polybomber_Picture_3.png" class="img-fluid" alt="Polybomber Upgrade Tree">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/pb/Polybomber_Picture_4.png" class="img-fluid" alt="Polybomber Gameplay 2">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper">
-              <img src="images/pb/Polybomber_Picture_5.png" class="img-fluid" alt="Polybomber Gamemodes">
-            </div>
-          </div>
-          <div class="d-flex justify-content-between" style="padding: 0; margin: 0;">
-            <div class="d-flex flex-column align-items-center image-wrapper-small">
-              <img src="images/pb/Polybomber_Picture_1.png" class="img-fluid" alt="Polybomber Title Screen">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper-small">
-              <img src="images/pb/Polybomber_Picture_2.png" class="img-fluid" alt="Polybomber Gameplay">
-            </div>
-            <div class="d-flex flex-column align-items-center image-wrapper-small">
-              <img src="images/pb/Polybomber_Picture_3.png" class="img-fluid" alt="Polybomber Upgrade Tree">
-            </div>
-          </div>
-        </div>
-        <div class="d-flex flex-column align-items-center right-content">
-          <img src="images/pb/Polybomber_Logo.png" alt="Polybomber Logo" class="mb-3" style="width: 95%; margin-left:5%">
-          <div class="flexspacer"></div>
-          <p style="width: 90%; text-align: justify; margin:0; ">Drop bombs. Survive. Extract. Upgrade. Repeat. Polybomber is a fast-paced arcade game packed with increasingly chaotic polygon battles.</p>
-          <div class="container" style="padding: 0; margin: 1vw 0 0 2vw;">
-            <div class="tag-box">Single Player</div>
-            <div class="tag-box">Arcade</div>
-            <div class="tag-box">Roguelike</div>
-            <div class="tag-box">Deckbuilder</div>
-          </div>
-          <a href="https://store.steampowered.com/app/3992660/Polybomber/" class="steam-btn" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-steam" style="margin-right:10px"></i>
-            <b>View on Steam</b>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="row spacer"></div>
-
-
-
-
-
-
-    <div class="footer" style="width: 100%;">
-      <!-- Left column: logo -->
-      <div class="col d-flex align-items-center justify-content-start">
-        <a href="index.html">
-          <img src="images/Title.png" alt="PypeGamesLogo" class="footer-image" style="cursor:pointer;" />
+      <h2 class="tk-ticket tk-ticket--big" id="tk-title"><small>The</small> <b>Talkies</b></h2>
+      <p class="tk__badge"><span class="tk__dot" aria-hidden="true"></span>New · play in your browser</p>
+      <p class="tk__tag"><span>Pick a movie scene.</span> <span>Mute it.</span> <span>Dub it yourselves.</span> <span>Watch the disaster together.</span></p>
+      <ul class="tags tk__tags" role="list" aria-label="Genre">
+        <li class="tag tag--tk">Multiplayer</li>
+        <li class="tag tag--tk">Party game</li>
+        <li class="tag tag--tk">Voice chat</li>
+      </ul>
+      <div class="tk__cta">
+        <a class="btn btn--tk btn--lg" href="https://talkies.pypegames.com/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>Play now
         </a>
       </div>
-      <!-- Middle column: text -->
-      <div class="col align-items-center justify-content-start" style="text-align: center;">
-        &#169;2025 PypeGames UG (haftungsbeschränkt) <br>
-        <a href="impressum.html">Imprint & Privacy Policy</a>
+    </header>
+
+    <!-- In the booth: the developers record their lines, drawn by the game's own figure code (talkies-booth.js) -->
+    <div class="tk-booth" data-js="tk-booth"></div>
+
+    <figure class="tk__shot">
+      <img src="assets/img/talkies/talkies-modes-678.webp"
+           srcset="assets/img/talkies/talkies-modes-678.webp 678w, assets/img/talkies/talkies-modes-1356.webp 1356w"
+           sizes="(min-width: 1100px) 640px, 92vw" width="678" height="254" loading="lazy" decoding="async"
+           alt="The two game modes of The Talkies: Team Movie, where everyone voices their own characters, and Film Festival, where everyone dubs the whole scene">
+    </figure>
+
+    <!-- TALKIES-MEDIEN START: wird von python _tools/talkies_medien.py ersetzt (Trailer + Screenshots) -->
+    <div class="tk__media tk__media--soon"></div>
+    <!-- TALKIES-MEDIEN END -->
+  </div>
+</section>
+
+<!-- ===== ac ===== -->
+<section id="animal-clicking" class="world ac" data-world="1" aria-labelledby="ac-title" data-js="ac">
+
+  <!-- ===== The island (capsule artwork, lightly blurred) stays behind the whole section while you scroll;
+       Eisenhowler stands sharp on his rock and points at the logo and the buttons (_tools/ac_stage.py) ===== -->
+  <div class="ac-scene" aria-hidden="true">
+    <div class="ac-scene__pin">
+      <div class="ac-scene__art">
+        <img class="ac-scene__bg" src="assets/img/ac/ac-stage-bg-1920.webp"
+             srcset="assets/img/ac/ac-stage-bg-1280.webp 1280w, assets/img/ac/ac-stage-bg-1920.webp 1920w, assets/img/ac/ac-stage-bg-2560.webp 2560w"
+             sizes="(max-width: 699.98px) 260vw, 100vw" width="2560" height="1565" alt="" loading="lazy" decoding="async">
+        <img class="ac-scene__eisen" src="assets/img/ac/ac-eisen-540.webp"
+             srcset="assets/img/ac/ac-eisen-540.webp 540w, assets/img/ac/ac-eisen-1080.webp 1080w"
+             sizes="(max-width: 699.98px) 46vw, 21vw" width="540" height="810" alt="" loading="lazy" decoding="async">
       </div>
-      <!-- Right column: social buttons -->
-      <div class="col d-flex align-items-center justify-content-end">
-        <div class="social-buttons">
-          <a href="https://www.x.com/PypeGames" class="social-button" target="_blank"><i class="fab fa-x-twitter"></i></a>
-          <a href="https://www.patreon.com/c/PypeGames" class="social-button" target="_blank"><i class="fab fa-patreon"></i></a>
-          <a href="https://www.discord.gg/zQXKJnZzwy" class="social-button" target="_blank"><i class="fab fa-discord"></i></a>
-          <a href="https://www.reddit.com/user/PypeGames/" class="social-button" target="_blank"><i class="fab fa-reddit-alien"></i></a>
-          <a href="https://store.steampowered.com/developer/PypeGames" class="social-button" target="_blank"><i class="fab fa-steam"></i></a>
-          <a href="https://www.tiktok.com/@pypegames" class="social-button" target="_blank"><i class="fab fa-tiktok"></i></a>
-          <a href="https://www.twitch.tv/pypegames" class="social-button" target="_blank"><i class="fab fa-twitch"></i></a>
-          <a href="https://www.youtube.com/@pypegames" class="social-button" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+
+  <header class="ac-stage wrap">
+    <h2 class="ac-title" id="ac-title">
+      <img class="ac-logo" src="assets/img/ac/ac-logo-hd-700.webp"
+           srcset="assets/img/ac/ac-logo-hd-700.webp 700w, assets/img/ac/ac-logo-hd-1400.webp 1400w"
+           sizes="(min-width: 1024px) min(31vh, 22vw, 520px), (min-width: 700px) max(280px, 30vw), 70vw" width="700" height="420" loading="lazy" decoding="async" alt="Animal Clicking">
+      <!-- the demo status as a wooden sign hanging under the logo (AC's "OUT NOW"); screen readers get it in the facts list -->
+      <span class="ac-sign" aria-hidden="true"><span class="ac-sign__big">Free demo</span> <span class="ac-sign__small">on Steam</span></span>
+    </h2>
+    <div class="ac-cta">
+      <a class="btn btn--wood ac-cta__wish" data-steam="ac"
+         href="https://store.steampowered.com/app/4646290/Animal_Clicking/?utm_source=pypegames.com&amp;utm_medium=website&amp;utm_content=ac-wishlist"
+         target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span><em>Wishlist</em> on Steam</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a class="btn btn--wood ac-cta__demo" data-steam="ac"
+         href="https://store.steampowered.com/app/4646290/Animal_Clicking/?utm_source=pypegames.com&amp;utm_medium=website&amp;utm_content=ac-demo"
+         target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>Play the free demo</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+
+    <p class="ac-lead">Cozy island builder meets <span class="hl">clicker game</span>.</p>
+    <ul class="tags ac-tags reveal" role="list" aria-label="Genre">
+      <li class="tag tag--ac">Single-player</li>
+      <li class="tag tag--ac">Clicker</li>
+      <li class="tag tag--ac">Farming</li>
+      <li class="tag tag--ac">Cozy</li>
+      <li class="tag tag--ac">Sandbox</li>
+    </ul>
+
+    <ul class="ac-facts reveal" role="list">
+      <li class="sr-only">Free demo on Steam</li>
+      <li><img class="ac-facts__icon" src="assets/img/ui/hourglass-64.webp" width="41" height="64" alt="" loading="lazy" decoding="async">Release Q1 2027</li>
+    </ul>
+
+    <!-- PC and tablets: Eisenhowler on the video frame, pointing at the copy (the one on the rock is hidden there) -->
+    <img class="ac-stage__eisen" src="assets/img/ac/ac-eisen-stand-360.webp"
+         srcset="assets/img/ac/ac-eisen-stand-360.webp 360w, assets/img/ac/ac-eisen-stand-720.webp 720w"
+         sizes="(min-width: 1024px) 16vw, 24vw" width="360" height="517" alt="" loading="lazy" decoding="async">
+  </header>
+
+  <div class="ac-body">
+    <!-- ===== 3: gameplay loop video in a wooden window ===== -->
+    <div class="ac-life wrap reveal">
+      <div class="ac-life__screens">
+        <figure class="ac-tv" data-js="ac-tv" data-gizmo="Island.Camera (FlyThrough)">
+          <div class="ac-tv__frame">
+            <img class="ac-tv__poster" src="assets/video/ac-trailer-poster.webp"
+                 srcset="assets/video/ac-trailer-poster-640.webp 640w, assets/video/ac-trailer-poster.webp 1280w"
+                 sizes="(min-width: 1024px) 48vw, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <!-- 25 s cut from shots of our YouTube Shorts (Projekte/AnimalClicking-Shorts/tage/*/shots.json):
+                 python _tools/ac_trailer.py _tools/ac-trailer-edl.json --poster-shot 3 -->
+            <video class="ac-tv__video" data-js="ac-video" muted playsinline loop preload="none" width="1280" height="720"
+                   aria-label="Gameplay: a wheat field is clicked until it is ripe and harvested, a koala worker is dragged onto a field and farms it, workers deliver to the silo, a fox, cheetahs and a monkey harvest their fields, new workers arrive by parachute and queue at the silo, and an upgraded field is clicked for +77 per click">
+              <source media="(max-width: 767.98px)" src="assets/video/ac-trailer-640.webm" type="video/webm">
+              <source media="(max-width: 767.98px)" src="assets/video/ac-trailer-640.mp4" type="video/mp4">
+              <source src="assets/video/ac-trailer.webm" type="video/webm">
+              <source src="assets/video/ac-trailer.mp4" type="video/mp4">
+            </video>
+            <button class="ac-tv__toggle" type="button" data-js="ac-video-toggle" aria-label="Play video" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== screenshots (white postcards) ===== -->
+    <div class="ac-media wrap" data-gizmo="UI.Postcards (Gallery)">
+      <div class="ac-media__grid">
+        <ul class="ac-gallery reveal" data-js="gallery" role="list" aria-label="Animal Clicking screenshots">
+          <li><button class="ac-gallery__item" type="button" data-full="assets/img/ac/ac-shot-1-1920.webp"
+                  data-caption="Growing wheat">
+            <img src="assets/img/ac/ac-shot-1-640.webp" srcset="assets/img/ac/ac-shot-1-640.webp 640w, assets/img/ac/ac-shot-1-1280.webp 1280w"
+                 sizes="(min-width: 1024px) 24vw, (min-width: 640px) 44vw, 76vw" width="640" height="360" loading="lazy" decoding="async"
+                 alt="Screenshot: a half-grown wheat field with the in-game growth bar at 34 of 60"></button></li>
+          <li><button class="ac-gallery__item" type="button" data-full="assets/img/ac/ac-shot-2-1920.webp"
+                  data-caption="Build mode">
+            <img src="assets/img/ac/ac-shot-2-640.webp" srcset="assets/img/ac/ac-shot-2-640.webp 640w, assets/img/ac/ac-shot-2-1280.webp 1280w"
+                 sizes="(min-width: 1024px) 24vw, (min-width: 640px) 44vw, 76vw" width="640" height="360" loading="lazy" decoding="async"
+                 alt="Screenshot: build mode with a red barn, a fenced pen snapping to the grid and the Fields and Pens shop menu"></button></li>
+          <li><button class="ac-gallery__item" type="button" data-full="assets/img/ac/ac-shot-4-1920.webp"
+                  data-caption="Rocket launch">
+            <img src="assets/img/ac/ac-shot-4-640.webp" srcset="assets/img/ac/ac-shot-4-640.webp 640w, assets/img/ac/ac-shot-4-1280.webp 1280w"
+                 sizes="(min-width: 1024px) 24vw, (min-width: 640px) 44vw, 76vw" width="640" height="360" loading="lazy" decoding="async"
+                 alt="Screenshot: the rocket lifts off beside its launch tower while the stage list shows the next unlocks"></button></li>
+          <li><button class="ac-gallery__item" type="button" data-full="assets/img/ac/ac-shot-5-1920.webp"
+                  data-caption="Harvest time">
+            <img src="assets/img/ac/ac-shot-5-640.webp" srcset="assets/img/ac/ac-shot-5-640.webp 640w, assets/img/ac/ac-shot-5-1280.webp 1280w"
+                 sizes="(min-width: 1024px) 24vw, (min-width: 640px) 44vw, 76vw" width="640" height="360" loading="lazy" decoding="async"
+                 alt="Screenshot: a fenced wheat field below a water tower, with harvest popups floating above the crops"></button></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== pb ===== -->
+<section id="polybomber" class="world pb" data-world="2" aria-labelledby="pb-title">
+  <svg class="pb-fx" width="0" height="0" aria-hidden="true" focusable="false">
+    <!-- RGB split for the logo: red and cyan copies, black lifted to pure 0 so "screen" hides it -->
+    <filter id="pb-fx-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.12 0 0 0 -0.06  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="pb-fx-cyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1.12 0 0 -0.06  0 0 1.12 0 -0.06  0 0 0 1 0"/></filter>
+    <filter id="pb-fx-clean" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.12 0 0 0 -0.06  0 1.12 0 0 -0.06  0 0 1.12 0 -0.06  0 0 0 1 0"/></filter>
+  </svg>
+  <div class="pb-bg" aria-hidden="true">
+    <div class="pb-bg__stars"></div>
+    <div class="pb-bg__stars pb-bg__stars--far"></div>
+    <div class="pb-bg__nebula"></div>
+    <div class="pb-bg__polys">
+      <span class="pb-bg__poly"></span><span class="pb-bg__poly"></span><span class="pb-bg__poly"></span>
+      <span class="pb-bg__poly"></span><span class="pb-bg__poly"></span><span class="pb-bg__poly"></span>
+    </div>
+    <div class="pb-bg__planet"></div>
+    <div class="pb-bg__crt"></div>
+  </div>
+
+  <div class="wrap pb-inner">
+    <header class="world__head pb-head">
+      <div class="pb-head__brand">
+        <h2 id="pb-title" class="world__title pb-title">
+          <span class="sr-only">Polybomber</span>
+          <span class="pb-logo" data-js="pb-logo" data-gizmo="Polybomber.Logo (SpriteRenderer)">
+            <span class="pb-logo__inner">
+              <img class="pb-logo__img" src="assets/img/pb/pb-logo-640.webp"
+                   srcset="assets/img/pb/pb-logo-640.webp 640w, assets/img/pb/pb-logo-1280.webp 1280w"
+                   sizes="(min-width: 1240px) 660px, (min-width: 1024px) 50vw, 92vw"
+                   width="640" height="298" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="pb-logo__sticker" aria-hidden="true">Out now</span>
+          </span>
+        </h2>
+        <ol class="pb-loop" role="list" aria-label="The Polybomber loop" data-gizmo="GameLoop.Run (StateMachine)">
+          <li class="pb-loop__step">Drop bombs.</li>
+          <li class="pb-loop__step">Survive.</li>
+          <li class="pb-loop__step">Extract.</li>
+          <li class="pb-loop__step">Upgrade.</li>
+          <li class="pb-loop__step">Repeat.<svg class="icon pb-loop__icon" aria-hidden="true"><use href="#i-loop"></use></svg></li>
+        </ol>
+      </div>
+
+      <div class="pb-head__info reveal">
+        <ul class="tags pb-tags" role="list" aria-label="Genres">
+          <li class="tag tag--pb">Single-player</li>
+          <li class="tag tag--pb">Arcade</li>
+          <li class="tag tag--pb">Roguelike</li>
+          <li class="tag tag--pb">Deckbuilder</li>
+        </ul>
+        <div class="pb-cta">
+          <a class="btn btn--arcade btn--lg" data-steam="pb"
+             href="https://store.steampowered.com/app/3992660/Polybomber/?utm_source=pypegames.com&amp;utm_medium=website&amp;utm_content=pb-cta"
+             target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-steam"></use></svg>Get Polybomber on Steam
+          </a>
         </div>
       </div>
-    </div>
-    <div id="imageModal" class="modal-overlay">
-      <div class="modal-content-box d-flex align-items-center position-relative">
-        <button class="close-btn" onclick="closeModal()">&#66327;</button>
-        <button class="nav-btn prev-btn" onclick="showPrevImage()">&#10094;</button>
-        <img id="modalImage" src="" alt="Modal Content" class="img-fluid mx-auto" />
-        <button class="nav-btn next-btn" onclick="showNextImage()">&#10095;</button>
+    </header>
+
+    <div class="pb-media" data-reveal-stagger="120">
+      <div class="pb-media__grid reveal">
+        <div class="pb-trailer" data-gizmo="Media.Trailer (VideoPlayer)">
+          <div class="sys-video" data-js="yt" data-yt-id="8sXokOLeznY" data-yt-title="Polybomber – Trailer">
+            <img class="sys-video__poster" src="assets/img/pb/pb-shot-4-1280.webp"
+                 srcset="assets/img/pb/pb-shot-4-640.webp 640w, assets/img/pb/pb-shot-4-1280.webp 1280w, assets/img/pb/pb-shot-4-1920.webp 1920w"
+                 sizes="(min-width: 1240px) 720px, (min-width: 1024px) 58vw, 100vw"
+                 width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <button class="sys-video__play" type="button" aria-label="Play the Polybomber trailer (loads YouTube)">
+              <span class="sys-video__pill"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>Watch trailer</span>
+            </button>
+            <p class="sys-video__note">Plays via YouTube (Google). <a href="impressum.html#datenschutz">Privacy</a></p>
+          </div>
+        </div>
+
+        <ul class="pb-gallery" data-js="gallery" role="list" aria-label="Polybomber screenshots" data-gizmo="Media.Gallery (LayoutGroup)">
+          <li class="pb-gallery__cell">
+            <button class="pb-gallery__item" type="button" data-full="assets/img/pb/pb-shot-1-1920.webp"
+                    data-caption="Main menu">
+              <img src="assets/img/pb/pb-shot-1-640.webp"
+                   srcset="assets/img/pb/pb-shot-1-640.webp 640w, assets/img/pb/pb-shot-1-1280.webp 1280w"
+                   sizes="(min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw"
+                   width="640" height="360" alt="Polybomber main menu: the pixel logo above a dark planet ringed by purple light" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="pb-gallery__cell">
+            <button class="pb-gallery__item" type="button" data-full="assets/img/pb/pb-shot-2-1920.webp"
+                    data-caption="Early wave">
+              <img src="assets/img/pb/pb-shot-2-640.webp"
+                   srcset="assets/img/pb/pb-shot-2-640.webp 640w, assets/img/pb/pb-shot-2-1280.webp 1280w"
+                   sizes="(min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw"
+                   width="640" height="360" alt="Early wave: the white ship drops a bomb toward red cubes on the planet rim, with Energy and Shield bars below" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="pb-gallery__cell">
+            <button class="pb-gallery__item" type="button" data-full="assets/img/pb/pb-shot-3-1920.webp"
+                    data-caption="Upgrade tree">
+              <img src="assets/img/pb/pb-shot-3-640.webp"
+                   srcset="assets/img/pb/pb-shot-3-640.webp 640w, assets/img/pb/pb-shot-3-1280.webp 1280w"
+                   sizes="(min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw"
+                   width="640" height="360" alt="Upgrade tree with dozens of linked skill icons, the Nuke upgrade at max level in the middle" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="pb-gallery__cell">
+            <button class="pb-gallery__item" type="button" data-full="assets/img/pb/pb-shot-5-1920.webp"
+                    data-caption="Game modes">
+              <img src="assets/img/pb/pb-shot-5-640.webp"
+                   srcset="assets/img/pb/pb-shot-5-640.webp 640w, assets/img/pb/pb-shot-5-1280.webp 1280w"
+                   sizes="(min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw"
+                   width="640" height="360" alt="Game mode select: Endless Mode or Deckbuilder Mode" loading="lazy" decoding="async">
+            </button>
+          </li>
+        </ul>
       </div>
     </div>
-    <script>
-      let currentIndex = 0;
-      const images = Array.from(document.querySelectorAll('.image-wrapper img'));
-      const imagesS = Array.from(document.querySelectorAll('.image-wrapper-small img'));
-      document.addEventListener('DOMContentLoaded', () => {
-        let modal, modalContent, modalImg;
-        // Initialize image click and tilt
-        images.forEach((img, index) => {
-          img.addEventListener('click', () => {
-            if (!modal) createModal();
-            showImage(index);
-          });
-          // Hover tilt effect
-          img.addEventListener('mousemove', (e) => {
-            const rect = img.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -15;
-            const rotateY = ((x - centerX) / centerX) * 15;
-            img.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
-            img.style.boxShadow = `${-rotateY}px ${rotateX}px 30px rgba(0, 0, 0, 0.4)`;
-          });
-          img.addEventListener('mouseleave', () => {
-            img.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-            img.style.boxShadow = 'none';
-          });
-        });
-        imagesS.forEach((img, index) => {
-          img.addEventListener('click', () => {
-            if (!modal) createModal();
-            showImage(index);
-          });
-        });
-        document.body.addEventListener('scroll', () => {
-          // scrollTop can be on either body or documentElement, so check both
-          const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-          const windowHeight = window.innerHeight;
-          let num = (scrollTop / windowHeight) * 9;
-          if (num > 6) num = 6;
-          const mountains = document.querySelector('.mountain-layer');
-          if (mountains) {
-            mountains.style.filter = `blur(${num}px)`;
-          }
-          const backgroundLayer = document.querySelector('.background-layer');
-          if (backgroundLayer) {
-            backgroundLayer.style.filter = `blur(${num}px)`;
-          }
-          const logo = document.querySelector(".title-image");
-          const fadeStart = 0;      // Start fading when scroll is at top
-          const fadeEnd = 200;      // Fully transparent after 200px
-          // Clamp value between 0 (opaque) and 1 (transparent)
-          const opacity = Math.max(0, 1 - scrollTop / (fadeEnd - fadeStart));
-          logo.style.opacity = opacity;
-          const footer = document.querySelector('.footer');
-          const contentHeight = Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight,
-            document.body.offsetHeight,
-            document.documentElement.offsetHeight,
-            document.body.clientHeight,
-            document.documentElement.clientHeight
-          );
-          if (scrollTop + windowHeight >= contentHeight-10) {
-            footer.classList.add('show');
-          } else {
-            footer.classList.remove('show');
-          }
-        });
-      });
-      /////////////////////////////////////////////////////////////////////////////////
-      let modal, modalImg;
-      function createModal() {
-        modal = document.getElementById('imageModal');
-        modalImg = document.getElementById('modalImage');
-      }
-      function showImage(index) {
-        const images = document.querySelectorAll('.image-wrapper img');
-        modalImg.src = images[index].src;
-        currentIndex = index;
-        modal.classList.add('active');
-      }
-      function closeModal() {
-        modal.classList.remove('active');
-      }
-      function showNextImage() {
-        offset = Math.floor(currentIndex/5)*5;
-        currentIndex = (currentIndex + 1) % 5 + offset;
-        modalImg.src = images[currentIndex].src;
-      }
-      function showPrevImage() {
-        offset = Math.floor(currentIndex/5)*5;
-        currentIndex = (currentIndex - 1 + images.length) % 5 +offset;
-        modalImg.src = images[currentIndex].src;
-      }
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          const modal = document.getElementById('imageModal');
-          if (modal && modal.classList.contains('active')) {
-            closeModal();
-          }
-        }
-      });
-      document.addEventListener('click', (e) => {
-        const modal = document.getElementById('imageModal');
-        if (e.target === modal) {
-          closeModal();
-        }
-      });
-    </script>
+  </div>
+</section>
+
+<!-- ===== community ===== -->
+<section id="community" class="world cm" data-world="5" aria-labelledby="cm-title" data-js="cm">
+  <div class="cm__sky" aria-hidden="true">
+    <span class="cm__stars"></span>
+    <span class="cm__stars cm__stars--twinkle"></span>
+  </div>
+
+  <div class="wrap">
+    <header class="world__head world__head--center cm__head">
+      <h2 class="world__title" id="cm-title">Join <span class="hl">us</span></h2>
+    </header>
+
+    <div class="cm__grid">
+      <article class="cm-discord reveal" data-gizmo="Multiplayer.Discord (LobbyHost)">
+        <div class="cm-discord__head">
+          <span class="cm-discord__logo" aria-hidden="true"><svg class="icon"><use href="#i-discord"></use></svg></span>
+          <h3 class="cm-discord__title">Discord</h3>
+        </div>
+        <a class="btn btn--lg cm-discord__cta" href="https://discord.gg/zQXKJnZzwy" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-discord"></use></svg>Join the Discord
+        </a>
+      </article>
+
+      <article class="cm-news reveal">
+        <div class="cm-news__head">
+          <span class="cm-news__icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-mail"></use></svg>
+          </span>
+          <h3 class="cm-news__title">Newsletter</h3>
+        </div>
+        <a class="btn btn--primary cm-news__cta" href="newsletter.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>Subscribe
+        </a>
+      </article>
+    </div>
+
+    <div class="cm-lobby">
+      <ul class="cm-tiles" role="list" data-reveal-stagger="60" data-gizmo="Multiplayer.Socials (GridLayoutGroup)">
+        <li class="reveal"><a class="cm-tile cm-tile--yt" href="https://www.youtube.com/@pypegames" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-youtube"></use></svg>
+          <span class="cm-tile__name">YouTube</span>
+          <span class="cm-tile__handle">@pypegames</span>
+        </a></li>
+        <li class="reveal"><a class="cm-tile cm-tile--tt" href="https://www.tiktok.com/@pypegames" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-tiktok"></use></svg>
+          <span class="cm-tile__name">TikTok</span>
+          <span class="cm-tile__handle">@pypegames</span>
+        </a></li>
+        <li class="reveal"><a class="cm-tile cm-tile--x" href="https://x.com/PypeGames" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          <span class="cm-tile__name">X</span>
+          <span class="cm-tile__handle">@PypeGames</span>
+        </a></li>
+        <li class="reveal"><a class="cm-tile cm-tile--rd" href="https://www.reddit.com/user/PypeGames/" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-reddit"></use></svg>
+          <span class="cm-tile__name">Reddit</span>
+          <span class="cm-tile__handle">u/PypeGames</span>
+        </a></li>
+        <li class="reveal"><a class="cm-tile cm-tile--tw" href="https://www.twitch.tv/pypegames" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-twitch"></use></svg>
+          <span class="cm-tile__name">Twitch</span>
+          <span class="cm-tile__handle">pypegames</span>
+        </a></li>
+        <li class="reveal"><a class="cm-tile cm-tile--pt" href="https://www.patreon.com/c/PypeGames" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-patreon"></use></svg>
+          <span class="cm-tile__name">Patreon</span>
+          <span class="cm-tile__handle">PypeGames</span>
+        </a></li>
+        <li class="reveal"><a class="cm-tile cm-tile--st" data-steam="dev" href="https://store.steampowered.com/developer/PypeGames" target="_blank" rel="noopener">
+          <svg class="icon cm-tile__icon" aria-hidden="true"><use href="#i-steam"></use></svg>
+          <span class="cm-tile__name">Steam</span>
+          <span class="cm-tile__handle">Developer page</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cm__horizon" aria-hidden="true">
+    <img src="assets/img/hero/mountains-1280.webp"
+         srcset="assets/img/hero/mountains-1280.webp 1280w, assets/img/hero/mountains-1920.webp 1920w, assets/img/hero/mountains-2560.webp 2560w"
+         sizes="(max-width: 760px) 760px, 100vw"
+         width="1280" height="720" alt="" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<!-- ===== footer ===== -->
+</main>
+
+<footer class="footer" data-gizmo="UI.Credits (EndScreen)">
+
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src="assets/img/brand/logo-full-640.webp"
+           srcset="assets/img/brand/logo-full-320.webp 320w, assets/img/brand/logo-full-640.webp 640w"
+           sizes="260px" width="640" height="123" alt="PypeGames" loading="lazy" decoding="async">
+      <p class="footer__tagline">Indie game studio from Bavaria.</p>
+    </div>
+
+    <div>
+      <h2 class="footer__heading">Games</h2>
+      <ul class="footer__links" role="list">
+        <li><a href="https://talkies.pypegames.com/" target="_blank" rel="noopener">The Talkies (browser game)</a></li>
+        <li><a data-steam="ac" href="https://store.steampowered.com/app/4646290/Animal_Clicking/?utm_source=pypegames.com&amp;utm_medium=website&amp;utm_content=footer" target="_blank" rel="noopener">Animal Clicking on Steam</a></li>
+        <li><a data-steam="pb" href="https://store.steampowered.com/app/3992660/Polybomber/?utm_source=pypegames.com&amp;utm_medium=website&amp;utm_content=footer" target="_blank" rel="noopener">Polybomber on Steam</a></li>
+        <li><a data-steam="dev" href="https://store.steampowered.com/developer/PypeGames" target="_blank" rel="noopener">All PypeGames titles</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer__heading">Studio</h2>
+      <ul class="footer__links" role="list">
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="mailto:info@pypegames.com">info@pypegames.com</a></li>
+        <li><a href="impressum.html">Imprint &amp; privacy</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>© 2025–<span data-js="year">2026</span> PypeGames UG (haftungsbeschränkt)</p>
+    <a class="footer__respawn" href="#start">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>Back to top
+    </a>
+  </div>
+</footer>
+
+<!-- ===== overlays ===== -->
+<!-- Gallery lightbox (media.js).  Pages only through the gallery that was clicked. -->
+<dialog class="sys-lightbox" data-js="lightbox" aria-label="Image viewer" data-gizmo="UI.Lightbox (Dialog)">
+  <div class="sys-lightbox__inner">
+    <button class="sys-iconbtn sys-lightbox__close" type="button" data-js="lb-close" aria-label="Close image viewer">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <figure class="sys-lightbox__figure">
+      <div class="sys-lightbox__stage" data-js="lb-stage">
+        <img class="sys-lightbox__img" data-js="lb-img" alt="" width="1920" height="1080" decoding="async">
+        <span class="sys-lightbox__spinner" aria-hidden="true"></span>
+      </div>
+      <figcaption class="sys-lightbox__bar">
+        <button class="sys-iconbtn sys-lightbox__nav sys-lightbox__nav--prev" type="button" data-js="lb-prev" aria-label="Previous image">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+        </button>
+        <span class="sys-lightbox__text" aria-live="polite">
+          <span class="sys-lightbox__caption" data-js="lb-caption"></span>
+          <span class="sys-lightbox__count" data-js="lb-count"></span>
+        </span>
+        <button class="sys-iconbtn sys-lightbox__nav sys-lightbox__nav--next" type="button" data-js="lb-next" aria-label="Next image">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+</dialog>
+
+
+<!-- ===== scripts ===== -->
+<script defer src="assets/js/core.js"></script>
+<script defer src="assets/js/hero.js"></script>
+<script defer src="assets/js/ac.js"></script>
+<script defer src="assets/js/talkies.js"></script>
+<script defer src="assets/js/talkies-booth.js"></script>
+<script defer src="assets/js/media.js"></script>
 </body>
 </html>
-
-
-
-
-

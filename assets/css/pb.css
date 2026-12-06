@@ -1,0 +1,1510 @@
+/* ==========================================================================
+   PypeGames – World 2: NEON VOID (Polybomber)
+   Hard cut from the sunset into black space: star specks, a huge planet
+   horizon with a thin red rim, CRT scanlines, the chromatic pixel logo and
+   a playable arcade cabinet (logic in assets/js/pb.js).
+   Prefix: pb-  ·  depends on tokens.css + base.css
+   ========================================================================== */
+
+.pb {
+  --world-accent: var(--pb-red);
+  --world-hl: var(--pb-red);
+  --pb-ink: #f4f2ff;
+  --pb-dim: #bdb8d6;
+  --pb-planet: #0e0d14;
+  --pb-screen: #1c1b29;
+  --pb-line: rgb(255 255 255 / 0.1);
+  --pb-cyan: #00f0ff;
+  background: var(--pb-void);
+  color: var(--pb-ink);
+}
+
+/* hard cut: a broken signal line where the sunset ends */
+.pb::before,
+.pb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pb::before {
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--pb-red) 0 22%, #fff 22% 23%, var(--pb-cyan) 23% 41%, transparent 41% 44%,
+    var(--pb-red) 44% 78%, #fff 78% 78.6%, var(--pb-purple) 78.6% 100%);
+  box-shadow: 0 0 14px var(--pb-red-glow), 0 0 44px rgb(255 43 43 / 0.25);
+}
+
+.pb::after {
+  top: 7px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 8%, rgb(0 240 255 / 0.55) 8% 19%, transparent 19% 63%, rgb(255 43 43 / 0.6) 63% 71%, transparent 71%);
+}
+
+/* ---------- Background: void, stars, planet, CRT ------------------------ */
+.pb-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pb-bg__stars {
+  position: absolute;
+  top: -240px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 36px, rgb(178 140 255 / 0.95), transparent 70%),
+    radial-gradient(1px 1px at 131px 88px, rgb(255 255 255 / 0.7), transparent 70%),
+    radial-gradient(1.4px 1.4px at 178px 161px, rgb(138 92 255 / 0.9), transparent 70%),
+    radial-gradient(1px 1px at 63px 190px, rgb(214 196 255 / 0.55), transparent 70%);
+  background-size: 223px 211px;
+  opacity: 0.75;
+}
+
+.pb-bg__stars--far {
+  background-image:
+    radial-gradient(1px 1px at 40px 70px, rgb(138 92 255 / 0.8), transparent 70%),
+    radial-gradient(2px 2px at 260px 210px, rgb(160 120 255 / 0.55), transparent 70%),
+    radial-gradient(1px 1px at 300px 40px, rgb(255 255 255 / 0.45), transparent 70%);
+  background-size: 347px 331px;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-bg__stars {
+    animation: pb-drift 110s linear infinite;
+  }
+
+  .pb-bg__stars--far {
+    animation: pb-drift-far 190s linear infinite, pb-twinkle 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pb-drift {
+  to { transform: translate3d(0, 211px, 0); }
+}
+
+@keyframes pb-drift-far {
+  to { transform: translate3d(0, 331px, 0); }
+}
+
+@keyframes pb-twinkle {
+  to { opacity: 0.25; }
+}
+
+.pb-bg__nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 34% at 88% 10%, rgb(138 92 255 / 0.16), transparent 70%),
+    radial-gradient(36% 30% at 6% 44%, rgb(255 43 43 / 0.07), transparent 70%),
+    radial-gradient(60% 40% at 50% 62%, rgb(47 107 255 / 0.06), transparent 70%);
+}
+
+/* distant polygons drifting in the void */
+.pb-bg__poly {
+  position: absolute;
+  width: var(--s, 18px);
+  height: var(--s, 18px);
+  background: var(--pb-red);
+  opacity: 0.35;
+}
+
+.pb-bg__poly:nth-child(1) { --s: 16px; top: 3%; left: 46%; rotate: 18deg; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pb-bg__poly:nth-child(2) { --s: 26px; top: 19%; right: 7%; opacity: 0.28; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pb-bg__poly:nth-child(3) { --s: 14px; top: 47%; left: 2.5%; background: var(--pb-purple); opacity: 0.55; clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+.pb-bg__poly:nth-child(4) { --s: 34px; top: 58%; right: 3%; opacity: 0.16; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.pb-bg__poly:nth-child(5) { --s: 20px; top: 79%; left: 9%; background: var(--pb-purple); opacity: 0.3; rotate: -12deg; }
+.pb-bg__poly:nth-child(6) { --s: 10px; top: 33%; left: 47%; background: #fff; opacity: 0.18; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-bg__poly {
+    animation: pb-float var(--d, 18s) ease-in-out infinite alternate;
+  }
+  .pb-bg__poly:nth-child(2) { --d: 23s; animation-delay: -6s; }
+  .pb-bg__poly:nth-child(3) { --d: 15s; animation-delay: -3s; }
+  .pb-bg__poly:nth-child(4) { --d: 29s; animation-delay: -11s; }
+  .pb-bg__poly:nth-child(5) { --d: 20s; animation-delay: -8s; }
+  .pb-bg__poly:nth-child(6) { --d: 13s; }
+}
+
+@keyframes pb-float {
+  from { transform: translate3d(0, -14px, 0) rotate(-20deg); }
+  to { transform: translate3d(10px, 18px, 0) rotate(70deg); }
+}
+
+/* the planet horizon: a huge dark circle with a thin red rim */
+.pb-bg__planet {
+  --cap: clamp(150px, 15vw, 360px);
+  position: absolute;
+  top: calc(100% - var(--cap));
+  left: 50%;
+  width: max(1800px, 250vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #07060b 94%, #160a10 99%, #2b0c13 100%);
+  box-shadow:
+    0 0 0 1.5px rgb(255 43 43 / 0.85),
+    0 0 26px 2px rgb(255 43 43 / 0.42),
+    0 0 110px 12px rgb(255 43 43 / 0.16);
+}
+
+.pb-bg__crt {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 4px),
+    radial-gradient(130% 90% at 50% 42%, transparent 52%, rgb(0 0 0 / 0.72) 100%);
+}
+
+/* no z-index here: the logo blends ("screen") straight onto the void */
+.pb-inner {
+  position: relative;
+}
+
+.pb-fx {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Head: logo, loop, facts, CTA -------------------------------- */
+.pb-head {
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  align-items: start;
+}
+
+.pb-head__brand,
+.pb-head__info {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.pb-head__info {
+  gap: var(--space-5);
+}
+
+.pb-title {
+  margin-top: var(--space-1);
+}
+
+/* flow-root keeps the negative margins inside, so the box hugs the wordmark */
+.pb-logo {
+  position: relative;
+  display: flow-root;
+  width: min(100%, 660px);
+}
+
+.pb-logo__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: -15% 0 -11% -7%;
+}
+
+/* The base layer is the untouched brand logo (white letters, red offset shadow, red badge):
+   "clean" only lifts the black plate to pure 0 so "screen" hides it. A faint cyan ghost (::after)
+   gives the chromatic edge. (A full red + cyan split turned the letters' right edges cyan and
+   ate the red shadow, so the brand read as a cyan logo.) */
+.pb-logo__img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+  filter: url("#pb-fx-clean");
+  translate: 0 0;
+  transition: translate var(--dur-2) var(--ease-out);
+}
+
+/* ::after = the cyan half of the RGB split, ::before = glitch slices (hover only).
+   pb.js sets --pb-logo-src to the <img>'s currentSrc once it has loaded: the ghost reuses the very
+   same file (no second download, nothing before the lazy base) and can never show without the
+   white/red base underneath. */
+.pb-logo__inner::before,
+.pb-logo__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pb-logo-src, none);
+  background-position: 0 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.pb-logo__inner::after {
+  filter: url("#pb-fx-cyan");
+  translate: 2px 0;
+  opacity: 0.32;
+  transition: translate var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+
+.pb-logo__inner::before {
+  display: none;
+  filter: url("#pb-fx-clean");
+}
+
+/* pb.js: the red half (lazy <img>) is not there yet – a lone cyan half would tint the letters */
+.pb-logo.is-loading .pb-logo__inner::after,
+.pb-logo.is-loading .pb-logo__inner::before {
+  visibility: hidden;
+}
+
+.pb-logo__sticker {
+  position: absolute;
+  right: 0;
+  bottom: -2%;
+  padding: 0.35em 0.6em 0.3em;
+  background: var(--pb-yellow);
+  color: #120f05;
+  font-family: var(--f-pixel);
+  font-size: clamp(0.62rem, 0.5rem + 0.6vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  rotate: -7deg;
+  box-shadow: 3px 3px 0 #000, 0 0 18px rgb(255 210 63 / 0.45);
+}
+
+/* resting hover state stays on brand: a parked mouse must not turn the letters cyan (a strong cyan
+   copy shifted right screens the red offset shadow to white). The big split lives in the glitch
+   keyframes only. */
+.pb-logo:hover .pb-logo__img,
+.pb-logo.is-glitch .pb-logo__img {
+  translate: -2px 0;
+}
+
+.pb-logo:hover .pb-logo__inner::after,
+.pb-logo.is-glitch .pb-logo__inner::after {
+  translate: 3px 0;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* "power surge" on first view (pb.js adds .is-powered for 600 ms, then the glitch takes over).
+     Starts from the visible state, so a paused animation (.pb.is-off) can never freeze it hidden.
+     The inner box becomes a stacking context while it animates (filter/transform): "screen" on the
+     box itself keeps its black plate invisible (screen is associative, so the result is the same
+     as the children blending straight onto the void). Declared before the glitch rules: once
+     .is-glitch is set, its ::after animation wins. */
+  .pb-logo.is-powered .pb-logo__inner {
+    mix-blend-mode: screen;
+    animation: pb-logo-surge 460ms steps(6, end);
+  }
+
+  .pb-logo.is-powered .pb-logo__inner::after {
+    animation: pb-ghost-surge 460ms steps(1, end);
+  }
+
+  .pb-logo:hover .pb-logo__img,
+  .pb-logo.is-glitch .pb-logo__img {
+    animation: pb-jitter 420ms steps(1, end) both;
+  }
+
+  .pb-logo:hover .pb-logo__inner::before,
+  .pb-logo.is-glitch .pb-logo__inner::before {
+    display: block;
+    animation: pb-glitch-a 420ms steps(1, end) both;
+  }
+
+  .pb-logo:hover .pb-logo__inner::after,
+  .pb-logo.is-glitch .pb-logo__inner::after {
+    animation: pb-glitch-b 420ms steps(1, end) both;
+  }
+
+  .pb-logo__sticker {
+    transition: rotate var(--dur-3) var(--ease-spring), scale var(--dur-3) var(--ease-spring);
+  }
+
+  .pb-logo:hover .pb-logo__sticker {
+    rotate: 4deg;
+    scale: 1.12;
+  }
+}
+
+@keyframes pb-jitter {
+  0% { transform: none; }
+  15% { transform: translate(-4px, 1px); }
+  30% { transform: translate(3px, -1px); }
+  45% { transform: translate(-1px, 0); }
+  60% { transform: translate(5px, 1px); }
+  80% { transform: translate(-2px, 0); }
+  100% { transform: none; }
+}
+
+@keyframes pb-glitch-a {
+  0% { clip-path: inset(12% 0 70% 0); transform: translateX(-14px); }
+  20% { clip-path: inset(55% 0 28% 0); transform: translateX(12px); }
+  40% { clip-path: inset(30% 0 52% 0); transform: translateX(-8px); }
+  60% { clip-path: inset(70% 0 12% 0); transform: translateX(16px); }
+  80% { clip-path: inset(40% 0 44% 0); transform: translateX(-5px); }
+  100% { clip-path: inset(50% 0 50% 0); transform: none; }
+}
+
+@keyframes pb-glitch-b {
+  0% { clip-path: inset(0 0 58% 0); transform: translateX(10px); opacity: 0.85; }
+  25% { clip-path: inset(36% 0 30% 0); transform: translateX(-12px); opacity: 0.85; }
+  50% { clip-path: inset(0 0 0 0); transform: translateX(7px); opacity: 0.85; }
+  75% { clip-path: inset(48% 0 0 0); transform: translateX(-16px); opacity: 0.85; }
+  100% { clip-path: inset(0 0 0 0); transform: none; }
+}
+
+@keyframes pb-logo-surge {
+  0% { filter: brightness(2.4); transform: scaleY(1.06); }
+  30% { filter: brightness(1); transform: none; }
+  50% { filter: brightness(1.8); }
+  100% { filter: none; transform: none; }
+}
+
+/* 0-35 %: the cyan ghost flares out, then it is back to its resting values */
+@keyframes pb-ghost-surge {
+  0%, 35% { opacity: 0.9; translate: 6px 0; }
+  36%, 100% { opacity: 0.32; translate: 2px 0; }
+}
+
+/* DROP BOMBS > SURVIVE > EXTRACT > UPGRADE > REPEAT */
+.pb-loop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-family: var(--f-pixel);
+  font-size: clamp(0.72rem, 0.66rem + 0.3vw, 0.875rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pb-loop__step {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 0.7em 0.45em;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--pb-dim);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* the arrow belongs to the chip it points at, so it wraps together with it and no line ends on a
+   dangling arrow (same spot as before: centred 2px in front of the chip's border) */
+.pb-loop__step + .pb-loop__step::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 8px;
+  translate: -50% -50%;
+  background: var(--pb-red);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* the "current step" highlight: pre-styled once, only its opacity animates (compositor, no
+   per-frame style recalcs). z-index -1 inside the isolated chip = above the chip's own fill and
+   border, below its text. */
+.pb-loop__step::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid var(--pb-red);
+  background: rgb(255 43 43 / 0.22);
+  box-shadow: 0 0 16px rgb(255 43 43 / 0.45), inset 0 0 10px rgb(255 43 43 / 0.25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pb-loop__icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.pb-loop__step:first-child {
+  color: #fff;
+  border-color: var(--pb-red);
+  background: rgb(255 43 43 / 0.16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-loop__step::after {
+    animation: pb-step 4s steps(1, end) infinite;
+  }
+  .pb-loop__step:first-child {
+    color: var(--pb-dim);
+    border-color: rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.03);
+  }
+  .pb-loop__step:nth-child(2)::after { animation-delay: 0.8s; }
+  .pb-loop__step:nth-child(3)::after { animation-delay: 1.6s; }
+  .pb-loop__step:nth-child(4)::after { animation-delay: 2.4s; }
+  .pb-loop__step:nth-child(5)::after { animation-delay: 3.2s; }
+}
+
+@keyframes pb-step {
+  0% { opacity: 1; }
+  20% { opacity: 0; }
+}
+
+.pb-lead {
+  color: var(--pb-dim);
+}
+
+.pb-facts {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-left: 2px solid var(--pb-red);
+  box-shadow: -6px 0 18px -8px var(--pb-red-glow);
+}
+
+/* fixed key column: every row has the same layout, a long value wraps under itself (not under the key) */
+.pb-facts__item {
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75em;
+  padding: 0.55em 0 0.55em 1em;
+  border-bottom: 1px dashed rgb(255 255 255 / 0.1);
+}
+
+.pb-facts__item:last-child {
+  border-bottom: 0;
+}
+
+.pb-facts__k {
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: #ff7a7a;
+}
+
+.pb-facts__v {
+  font-weight: 800;
+  color: var(--pb-ink);
+}
+
+.pb-tags {
+  margin: 0;
+}
+
+.pb-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 4px 6px 6px 0;
+}
+
+.pb-cta .btn {
+  white-space: normal;
+}
+
+/* AA inside the PB world: white text on #d01818 is about 5.5:1 (on --pb-red only 3.7:1), the yellow
+   inner focus ring about 3.8:1. Hover keeps the fill (#ff4646 would drop below 4.5:1) and lifts the
+   button (base transform) with a stronger red glow; box-shadow offset and clip-path stay. The
+   clip-path hides every outer shadow, so the visible part of the glow is drawn inside, at the edges
+   (a lit bevel + a hot rim), away from the label. */
+.pb .btn--arcade:not(.btn--ghost),
+.pb .btn--arcade:not(.btn--ghost):hover {
+  background: #d01818;
+}
+
+.pb .btn--arcade:not(.btn--ghost):hover {
+  box-shadow:
+    5px 5px 0 #000,
+    0 0 0 2px #000,
+    0 0 18px rgb(255 43 43 / 0.95),
+    0 0 56px rgb(255 43 43 / 0.5),
+    inset 0 3px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 2px rgb(255 110 110 / 0.7);
+}
+
+/* .btn--arcade is clip-path'ed, an outside outline would be cut off: draw it inside */
+.pb .btn--arcade:focus-visible {
+  outline: 3px solid var(--pb-yellow);
+  outline-offset: -7px;
+  border-radius: 0;
+}
+
+@media (min-width: 1024px) {
+  .pb-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2.5rem, 4vw, 5rem);
+  }
+
+  .pb-head__info {
+    padding-bottom: 0.4rem;
+  }
+}
+
+/* ---------- The arcade cabinet ------------------------------------------ */
+.pb-arcade {
+  position: relative;
+  margin-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+}
+
+/* floor glow under the cabinet */
+.pb-arcade::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 1.5rem;
+  height: 90px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 43 43 / 0.32), transparent);
+  filter: blur(20px);
+}
+
+.pb-cab {
+  position: relative;
+  width: calc(100% + 2 * var(--gutter));
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 10px 8px 12px;
+  background: linear-gradient(180deg, #1b1926 0%, #0f0e15 55%, #0a090f 100%);
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 40px 90px -30px rgb(0 0 0 / 0.9),
+    0 0 90px -20px rgb(255 43 43 / 0.35);
+}
+
+/* neon strips on the cabinet flanks */
+.pb-cab::before,
+.pb-cab::after {
+  content: "";
+  position: absolute;
+  top: 70px;
+  bottom: 70px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--pb-red) 15% 85%, transparent);
+  box-shadow: 0 0 12px var(--pb-red), 0 0 30px var(--pb-red-glow);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.pb-cab::before { left: 2px; }
+.pb-cab::after { right: 2px; }
+
+@media (min-width: 640px) {
+  .pb-cab {
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: clamp(12px, 1.6vw, 20px);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 28px 28px 18px 18px;
+  }
+
+  .pb-cab::before { left: -1px; }
+  .pb-cab::after { right: -1px; }
+}
+
+.pb-cab__marquee {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 43 43 / 0.55);
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #2a070c, #120409);
+  box-shadow: inset 0 0 22px rgb(255 43 43 / 0.35), 0 0 22px rgb(255 43 43 / 0.25);
+}
+
+@media (min-width: 640px) {
+  .pb-cab__marquee {
+    border-radius: 18px 18px 8px 8px;
+    padding: 12px 20px;
+  }
+}
+
+.pb-cab__title {
+  font-family: var(--f-pixel);
+  font-size: clamp(0.8rem, 0.62rem + 0.9vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 6px var(--pb-red), 0 0 18px var(--pb-red), 0 0 34px rgb(255 43 43 / 0.6);
+}
+
+.pb-cab__title-b {
+  color: var(--pb-yellow);
+  text-shadow: 0 0 8px rgb(255 210 63 / 0.7), 0 0 22px rgb(255 155 61 / 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-cab__title {
+    animation: pb-flicker 7s linear infinite;
+  }
+}
+
+@keyframes pb-flicker {
+  0%, 89%, 91.5%, 94%, 100% { opacity: 1; }
+  90%, 93% { opacity: 0.45; }
+}
+
+.pb-cab__hi {
+  font-family: var(--f-pixel);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  color: var(--pb-yellow);
+  text-shadow: 0 0 8px rgb(255 210 63 / 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-cab__hi-k {
+  color: #ff8a8a;
+  text-transform: uppercase;
+}
+
+/* the screen */
+.pb-cab__bezel {
+  container: pbscreen / inline-size;
+  position: relative;
+  padding: 6px;
+  border-radius: 16px;
+  background: #040406;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 0 2px rgb(255 255 255 / 0.05),
+    0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+.pb-cab__stage {
+  position: relative;
+  aspect-ratio: 0.92;
+  overflow: hidden;
+  border-radius: 11px 11px 0 0;
+  background:
+    radial-gradient(150% 46% at 50% 118%, var(--pb-planet) 66%, rgb(255 60 60 / 0.4) 66.6%, transparent 68%),
+    radial-gradient(1.4px 1.4px at 30px 40px, rgb(170 130 255 / 0.9), transparent 70%) 0 0 / 97px 89px,
+    linear-gradient(180deg, #1f1d2e, #17161f);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@container pbscreen (min-width: 460px) {
+  .pb-cab__stage { aspect-ratio: 4 / 3; }
+}
+
+@container pbscreen (min-width: 700px) {
+  .pb-cab__stage { aspect-ratio: 16 / 10; }
+}
+
+.pb-cab__stage:focus-visible {
+  outline: 3px solid var(--pb-yellow);
+  outline-offset: 2px;
+  border-radius: 11px 11px 0 0;
+}
+
+.pb-cab__stage.is-playing:focus-visible {
+  outline-color: rgb(255 210 63 / 0.45);
+}
+
+.pb-cab__stage.is-playing {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* CRT glass: scanlines + vignette over the game */
+.pb-cab__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / 0.16) 2px 3px),
+    radial-gradient(125% 125% at 50% 50%, transparent 58%, rgb(0 0 0 / 0.5) 100%);
+  box-shadow: inset 0 0 36px rgb(0 0 0 / 0.55);
+}
+
+.pb-cab__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* power-on (only once pb.js runs, only with motion allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  .pb-ready .pb-cab:not(.is-on) .pb-cab__stage {
+    transform: scale(1, 0.006);
+    filter: brightness(3);
+  }
+
+  .pb-ready .pb-cab.is-on .pb-cab__stage {
+    animation: pb-crt-on 900ms var(--ease-out) both;
+  }
+}
+
+@keyframes pb-crt-on {
+  0% { transform: scale(1, 0.006); filter: brightness(3); }
+  30% { transform: scale(1, 0.006); filter: brightness(3); }
+  62% { transform: scale(1, 1.03); filter: brightness(1.7); }
+  100% { transform: none; filter: none; }
+}
+
+/* overlay screens inside the cabinet */
+.pb-screen,
+.pb-cab__nojs {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 2.2cqw, 1.1rem);
+  padding: clamp(14px, 4cqw, 36px);
+  overflow-y: auto;
+  text-align: center;
+  background: radial-gradient(closest-side, rgb(10 10 15 / 0.5), rgb(10 10 15 / 0.84));
+}
+
+.js .pb-cab__nojs {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-screen:not([hidden]) {
+    animation: pb-screen-in var(--dur-3) var(--ease-out) both;
+  }
+}
+
+@keyframes pb-screen-in {
+  from { opacity: 0; transform: scale(1.06); }
+}
+
+.pb-screen__kicker {
+  font-family: var(--f-pixel);
+  font-size: clamp(1.05rem, 5.4cqw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-yellow);
+  text-shadow: 0 0 10px rgb(255 210 63 / 0.7), 0 0 30px rgb(255 155 61 / 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-screen--start .pb-screen__kicker {
+    animation: pb-blink 1.2s steps(2, jump-none) infinite;
+  }
+
+  .pb-screen__new:not([hidden]) {
+    animation: pb-blink-soft 0.9s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes pb-blink-soft {
+  50% { opacity: 0.55; }
+}
+
+@keyframes pb-blink {
+  50% { opacity: 0.2; }
+}
+
+.pb-screen__title {
+  font-family: var(--f-pixel);
+  font-size: clamp(1.6rem, 8cqw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: -3px 0 0 rgb(0 240 255 / 0.7), 3px 0 0 rgb(255 43 43 / 0.85), 0 0 26px rgb(255 43 43 / 0.5);
+}
+
+.pb-screen__line,
+.pb-screen__howto {
+  max-width: 38ch;
+  font-size: clamp(0.8rem, 2.4cqw, 1.05rem);
+  line-height: 1.45;
+  color: var(--pb-dim);
+}
+
+.pb-screen__howto {
+  color: #d9d5ee;
+}
+
+.pb-screen__btn {
+  white-space: nowrap;
+}
+
+.pb-screen__stats {
+  display: flex;
+  gap: clamp(1.25rem, 6cqw, 3rem);
+  margin: 0;
+}
+
+.pb-screen__stat {
+  display: grid;
+  gap: 0.2em;
+}
+
+.pb-screen__stat dt {
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff8a8a;
+}
+
+.pb-screen__stat dd {
+  margin: 0;
+  font-family: var(--f-pixel);
+  font-size: clamp(1.3rem, 5.5cqw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pb-yellow);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 14px rgb(255 210 63 / 0.45);
+}
+
+.pb-screen__new {
+  max-width: 34ch;
+  font-family: var(--f-pixel);
+  font-size: clamp(0.66rem, 2cqw, 0.85rem);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pb-yellow);
+}
+
+.pb-screen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2px 6px 6px 2px;
+}
+
+.pb-screen .btn--arcade.btn--ghost {
+  background: rgb(10 10 15 / 0.6);
+}
+
+/* ---------- HUD (looks like the game's own, sits on the planet) --------- */
+.pb-hud {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "level points"
+    "bars bars";
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 12px 12px;
+  border-radius: 0 0 11px 11px;
+  background: var(--pb-planet);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  font-family: var(--f-sans);
+  font-size: clamp(0.72rem, 2.9cqw, 1.05rem);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@container pbscreen (min-width: 700px) {
+  .pb-hud {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "level bars points";
+    gap: 10px clamp(16px, 3cqw, 32px);
+    padding: 10px clamp(16px, 3cqw, 28px) 14px;
+    font-size: clamp(0.8rem, 1.7cqw, 1.05rem);
+  }
+}
+
+.pb-hud__level {
+  grid-area: level;
+  color: var(--pb-red);
+  text-shadow: 0 0 10px rgb(255 43 43 / 0.55);
+}
+
+.pb-hud__points {
+  grid-area: points;
+  text-align: right;
+  color: var(--pb-yellow);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px rgb(255 210 63 / 0.35);
+}
+
+.pb-hud__bars {
+  grid-area: bars;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pb-bar {
+  --v: 1;
+  display: grid;
+  grid-template-columns: 4.7em minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.pb-bar__label {
+  color: #fff;
+}
+
+.pb-bar--shield .pb-bar__label {
+  color: #5c8dff;
+}
+
+.pb-bar__track {
+  position: relative;
+  height: 8px;
+  background: #2b2a35;
+}
+
+.pb-bar__fill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(var(--v));
+  transform-origin: 50% 50%;
+  transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2);
+}
+
+.pb-bar--shield .pb-bar__fill {
+  background: var(--pb-blue);
+}
+
+.pb-bar__num {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 4.4em;
+  padding: 2px 6px 1px;
+  translate: -50% -50%;
+  background: #fff;
+  color: #14131c;
+  font-family: var(--f-pixel);
+  font-size: 0.78em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-bar--shield .pb-bar__num {
+  background: var(--pb-blue);
+  color: #fff;
+}
+
+.pb-bar.is-low .pb-bar__num,
+.pb-bar.is-hit .pb-bar__num {
+  background: var(--pb-red);
+  color: #fff;
+}
+
+.pb-bar.is-low .pb-bar__fill {
+  background: var(--pb-red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-bar.is-hit .pb-bar__track,
+  .pb-bar.is-empty .pb-bar__track {
+    animation: pb-bar-shake 260ms linear;
+  }
+}
+
+.pb-bar.is-empty .pb-bar__num {
+  background: #ff8a8a;
+}
+
+@keyframes pb-bar-shake {
+  20% { translate: -4px 0; }
+  40% { translate: 4px 0; }
+  60% { translate: -3px 0; }
+  80% { translate: 2px 0; }
+}
+
+/* ---------- Control deck -------------------------------------------------- */
+.pb-cab__deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px 4px;
+}
+
+.pb-cab__help {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--pb-dim);
+}
+
+.pb-cab__help-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15em 0.8em;
+}
+
+.pb-cab__help-k {
+  min-width: 13ch;
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff8a8a;
+}
+
+.pb-cab__help kbd {
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  vertical-align: 0.05em;
+}
+
+.pb-cab__help kbd .icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+}
+
+/* touch-only devices have no keyboard to press: drop the KEYS row */
+@media (hover: none) and (pointer: coarse) {
+  .pb-cab__help-row--keys {
+    display: none;
+  }
+}
+
+.pb-cab__stick,
+.pb-cab__buttons {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .pb-cab__deck {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(16px, 3vw, 36px);
+    padding: 18px clamp(8px, 2vw, 24px) 6px;
+  }
+
+  .pb-cab__stick {
+    --tilt: 0deg;
+    position: relative;
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 60%, #26232f 0 40%, #121117 41% 100%);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.06), 0 6px 14px rgb(0 0 0 / 0.6);
+  }
+
+  /* the stick + ball, leans with the ship (pb.js sets --tilt) */
+  .pb-cab__stick::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 8px;
+    height: 34px;
+    margin-left: -4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #6b6878, #c9c6d4 45%, #57535f);
+    transform-origin: 50% 100%;
+    rotate: var(--tilt);
+    transition: rotate 140ms var(--ease-out);
+  }
+
+  .pb-cab__stick::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 28px;
+    height: 28px;
+    margin: 0 0 22px -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff8f8f, var(--pb-red) 45%, #8f0d0d 100%);
+    box-shadow: 0 0 16px rgb(255 43 43 / 0.5);
+    transform-origin: 50% 160%;
+    rotate: var(--tilt);
+    transition: rotate 140ms var(--ease-out);
+  }
+
+  .pb-cab__buttons {
+    display: flex;
+    gap: 12px;
+  }
+
+  .pb-cab__buttons span {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff3b0, var(--pb-yellow) 45%, #a37a00);
+    box-shadow: 0 4px 0 #5a4300, 0 0 14px rgb(255 210 63 / 0.4);
+    transition: translate var(--dur-1) linear, box-shadow var(--dur-1) linear;
+  }
+
+  .pb-cab__buttons span + span {
+    background: radial-gradient(circle at 35% 30%, #ffb0b0, var(--pb-red) 45%, #8f0d0d);
+    box-shadow: 0 4px 0 #4d0606, 0 0 14px rgb(255 43 43 / 0.4);
+  }
+
+  .pb-cab.is-press .pb-cab__buttons span:first-child {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 #5a4300, 0 0 22px rgb(255 210 63 / 0.8);
+  }
+}
+
+/* ---------- short landscape phones (e.g. 740x360, 844x390) ------------------
+   The screen gets what is left under the nav: its height is capped, its width follows the
+   canvas's native 16:10 (768x480), so the game keeps the desktop proportions. The canvas still
+   fills the stage; pb.js sizes the backing store from the canvas box and, on start, scrolls the
+   cabinet's end into view, so canvas + HUD sit fully between the nav and the bottom edge.
+   The deck (controls legend, decorative stick + buttons) would only push the HUD out of view. */
+@media (max-height: 540px) and (orientation: landscape) {
+  .pb-cab {
+    --pb-hud-h: 44px;
+    --pb-canvas-h: calc(100svh - var(--nav-h) - var(--pb-hud-h) - 16px);
+    --pb-canvas-w: min(100%, calc(var(--pb-canvas-h) * 1.6));
+    padding-bottom: 4px;
+  }
+
+  .pb-cab .pb-cab__stage {
+    container-type: inline-size; /* overlay type (cqw) scales with the smaller screen */
+    width: var(--pb-canvas-w);
+    height: var(--pb-canvas-h);
+    aspect-ratio: auto;
+    margin-inline: auto;
+  }
+
+  .pb-cab .pb-hud {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "level bars points";
+    align-content: center;
+    gap: 3px 14px;
+    width: var(--pb-canvas-w);
+    min-height: var(--pb-hud-h);
+    margin-inline: auto;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+  }
+
+  .pb-cab .pb-hud__bars {
+    gap: 3px;
+  }
+
+  .pb-cab__deck,
+  .pb-cab__help {
+    display: none;
+  }
+}
+
+.pb-arcade__note {
+  max-width: 60ch;
+  margin: var(--space-5) auto 0;
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--pb-dim);
+}
+
+/* ---------- Trailer + gallery -------------------------------------------- */
+.pb-media {
+  margin-top: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.pb-media__title {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-bottom: var(--space-5);
+  font-family: var(--f-pixel);
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pb-media__rec {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--pb-red);
+  box-shadow: 0 0 10px var(--pb-red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-media__rec {
+    animation: pb-blink 1.4s steps(2, jump-none) infinite;
+  }
+}
+
+.pb-media__grid {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+@media (min-width: 1024px) {
+  .pb-media__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+.pb-trailer {
+  position: relative;
+  padding: 6px;
+  border: 1px solid rgb(255 43 43 / 0.45);
+  border-radius: 14px;
+  background: #07070b;
+  box-shadow: 0 0 34px -6px rgb(255 43 43 / 0.35), inset 0 0 0 1px #000;
+}
+
+/* the shared facade (systems.css), tuned to the neon frame */
+.pb-trailer .sys-video {
+  --sys-video-accent: var(--pb-red);
+}
+
+.pb-trailer .sys-video__poster,
+.pb-trailer .sys-video__play,
+.pb-trailer .sys-video__frame,
+.pb-trailer .sys-video > iframe {
+  border-radius: 9px;
+}
+
+.pb-trailer .sys-video__note {
+  padding: 0 6px 2px;
+  color: var(--pb-dim);
+}
+
+.pb-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pb-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pb-gallery__item,
+.pb-gallery__more {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 8px;
+  background: var(--pb-screen);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.pb-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-4) var(--ease-out), filter var(--dur-3) var(--ease-out);
+}
+
+/* scanline sweep on hover */
+.pb-gallery__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.18) 70%, rgb(255 255 255 / 0.32) 72%, transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pb-gallery__item:hover,
+.pb-gallery__item:focus-visible,
+.pb-gallery__more:hover,
+.pb-gallery__more:focus-visible {
+  border-color: var(--pb-red);
+  box-shadow: -3px 0 0 rgb(0 240 255 / 0.55), 3px 0 0 rgb(255 43 43 / 0.75), 0 0 26px rgb(255 43 43 / 0.35);
+  transform: translateY(-3px);
+}
+
+.pb-gallery__item:hover img,
+.pb-gallery__item:focus-visible img {
+  transform: scale(1.06);
+  filter: saturate(1.25) contrast(1.05);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-gallery__item:hover::after,
+  .pb-gallery__item:focus-visible::after {
+    animation: pb-sweep 700ms var(--ease-in-out) both;
+  }
+}
+
+@keyframes pb-sweep {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(440%); }
+}
+
+.pb-gallery__more {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.25em;
+  padding: 8px;
+  border-style: dashed;
+  border-color: rgb(255 43 43 / 0.55);
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 43 43 / 0.08) 0 8px, transparent 8px 16px),
+    #0d0b12;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pb-gallery__more:hover {
+  color: #fff;
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 43 43 / 0.2) 0 8px, transparent 8px 16px),
+    #16090e;
+}
+
+.pb-gallery__more .icon {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+.pb-gallery__more-t {
+  font-family: var(--f-pixel);
+  font-size: clamp(0.7rem, 0.62rem + 0.35vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pb-gallery__more-s {
+  font-size: var(--fs-2xs);
+  color: var(--pb-dim);
+}
+
+@media (max-width: 419.98px) {
+  .pb-gallery__more-s {
+    display: none;
+  }
+}
+
+/* ---------- housekeeping ---------------------------------------------------- */
+/* pause every CSS loop while the world is off screen (pb.js toggles .is-off) */
+.pb.is-off *,
+.pb.is-off *::before,
+.pb.is-off *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb *,
+  .pb *::before,
+  .pb *::after {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .pb-bar__fill {
+    background: CanvasText;
+  }
+}
+
+/* ---------- Compact v2 (24 Oct 2026): hard pixel edges, CTA beside the logo, 2 x 2 gallery ---------- */
+@media (min-width: 1024px) {
+  .pb-head {
+    align-items: center;
+  }
+
+  .pb-head__info {
+    padding-bottom: 0;
+  }
+}
+
+.pb-trailer,
+.pb-trailer .sys-video__poster,
+.pb-trailer .sys-video__play,
+.pb-trailer .sys-video__frame,
+.pb-trailer .sys-video > iframe,
+.pb-gallery__item {
+  border-radius: 0;
+}
+
+/* trailer button = the arcade button ("Get Polybomber on Steam"), just smaller */
+.pb-trailer .sys-video__pill {
+  border: 0;
+  background: var(--pb-red);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #fff;
+  box-shadow: 4px 4px 0 #000, 0 0 0 2px #000, 0 0 24px rgb(255 43 43 / 0.45);
+}
+
+.pb-trailer .sys-video:hover .sys-video__pill,
+.pb-trailer .sys-video__play:focus-visible .sys-video__pill {
+  background: #ff4646;
+  color: #fff;
+  transform: translate(-2px, -2px);
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pb-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pb-media__grid {
+    align-items: center;
+  }
+}

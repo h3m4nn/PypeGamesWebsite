@@ -1,0 +1,833 @@
+/* ==========================================================================
+   PypeGames – "Our games" overview + The Talkies (picture house world)
+   Colours and fonts follow the game itself: velvet red-black, gold trim,
+   cream type, Bungee for the ticket, Cinzel for small caps labels.
+   Fonts self-hosted (SIL OFL 1.1, see assets/fonts/LICENSES).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bungee";
+  src: url("../fonts/bungee-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("../fonts/cinzel-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tk-bg: #0b0606;
+  --tk-card: #1c0f12;
+  --tk-line: #3b2226;
+  --tk-text: #f7ecd9;
+  --tk-muted: #c4ad9b;
+  --tk-gold: #e9b949;
+  --tk-gold-soft: rgb(233 185 73 / 0.22);
+  --tk-red: #e0344a;
+  --tk-ticket: #f4e3c3;
+  --tk-ticket-ink: #b3122b;
+  --tk-ticket-ink-2: #6e0f1d;
+  --f-ticket: "Bungee", "Noto Sans", system-ui, sans-serif;
+  --f-cinzel: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Ticket logo (like the one in the game) -------------------------- */
+.tk-ticket {
+  --notch: 0.32em;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.32em;
+  width: fit-content;
+  margin: 0;
+  padding: 0.3em 0.85em 0.24em;
+  background:
+    radial-gradient(circle at 0 50%, transparent var(--notch), var(--tk-ticket) calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--notch), var(--tk-ticket) calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  color: var(--tk-ticket-ink);
+  font-family: var(--f-ticket);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* dashed tear line inside the ticket */
+.tk-ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0.14em calc(var(--notch) + 0.12em);
+  border: 0.045em dashed rgb(110 15 29 / 0.38);
+  border-radius: 0.08em;
+  pointer-events: none;
+}
+
+.tk-ticket small {
+  font-family: var(--f-sans);
+  font-size: 0.4em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--tk-ticket-ink-2);
+}
+
+.tk-ticket b {
+  font-weight: 400;
+}
+
+.tk-ticket--big {
+  font-size: clamp(1.9rem, 0.55rem + 7.2vw, 5rem);
+  filter: drop-shadow(0 10px 26px rgb(0 0 0 / 0.55)) drop-shadow(0 0 22px rgb(233 185 73 / 0.22));
+}
+
+.tk-ticket--card {
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.3rem);
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.5));
+}
+
+/* ---------- "Our games" in the hero (PypeGames style: cyan HUD type, sharp edges) ----
+   Three covers in the same format (16:9 key art), no card boxes, no rounded corners. */
+.hero__games {
+  max-width: min(100%, 1320px);
+  gap: clamp(1rem, 0.6rem + 1.4vh, 1.6rem);
+}
+
+.hero__games::before {
+  display: none; /* no dark halo behind the covers */
+}
+
+.pg-games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.4rem + 2vw, 2.75rem);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-game {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.pg-game:hover,
+.pg-game:focus-visible {
+  color: var(--ink);
+}
+
+.pg-game:focus-visible {
+  outline: none;
+}
+
+.pg-game__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.7rem;
+  overflow: hidden;
+  background: var(--night-950);
+  outline: 2px solid rgb(0 240 255 / 0);
+  outline-offset: 5px;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.5);
+  transition:
+    outline-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-spring);
+}
+
+.pg-game__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--dur-4) var(--ease-out);
+}
+
+.pg-game:hover .pg-game__art,
+.pg-game:focus-visible .pg-game__art {
+  outline-color: var(--cyan);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.5), 0 0 30px rgb(0 240 255 / 0.45);
+  transform: translateY(-4px);
+}
+
+.pg-game:hover .pg-game__art img {
+  scale: 1.04;
+}
+
+.pg-game__name {
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.4rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 3px #010c0e, 0 2px 14px rgb(1 12 14 / 0.9);
+}
+
+.pg-game__sub {
+  font-size: clamp(0.85rem, 0.8rem + 0.2vw, 1rem);
+  color: var(--cyan-soft);
+  text-wrap: balance;
+  text-shadow: 0 0 2px #010c0e, 0 0 4px #010c0e, 0 1px 10px rgb(1 12 14 / 0.95);
+}
+
+/* phones: a compact list, cover left, name and line right */
+@media (max-width: 639.98px) {
+  .pg-games {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .pg-game {
+    grid-template-columns: 46% minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: 1rem;
+    row-gap: 0.2rem;
+    text-align: left;
+  }
+
+  .pg-game__art {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+    outline-offset: 3px;
+  }
+
+  .pg-game__name {
+    align-self: end;
+    font-size: var(--fs-base);
+  }
+
+  .pg-game__sub {
+    align-self: start;
+    font-size: var(--fs-xs);
+  }
+}
+
+/* ---------- The Talkies world -------------------------------------------- */
+.tk {
+  --tk-curtain: clamp(14px, 6.5vw, 120px);
+  --world-accent: var(--tk-gold);
+  --sys-video-accent: var(--tk-gold);
+  padding-block: calc(var(--section-pad) + 18px) var(--section-pad);
+  background:
+    linear-gradient(to bottom, var(--night-900), rgb(11 6 6 / 0) 14%),
+    linear-gradient(to top, var(--night-900), rgb(11 6 6 / 0) 12%),
+    radial-gradient(55% 40% at 50% 18%, rgb(233 185 73 / 0.16), rgb(233 185 73 / 0) 70%),
+    radial-gradient(90% 70% at 50% 60%, #2b0f13, var(--tk-bg) 72%),
+    var(--tk-bg);
+  color: var(--tk-text);
+}
+
+/* velvet curtains left and right */
+.tk__curtain {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: var(--tk-curtain);
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 18%, rgb(0 0 0 / 0) 82%, var(--night-900)),
+    repeating-linear-gradient(90deg, #4a0610 0 10px, #8a1323 18px, #a5192c 22px, #6a0a18 30px, #4a0610 38px);
+  box-shadow: inset -10px 0 24px rgb(0 0 0 / 0.55);
+  opacity: 0.92;
+}
+
+.tk__curtain--l {
+  left: 0;
+}
+
+.tk__curtain--r {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* ---------- The marquee bar with its chaser bulbs (the game's top bar, 1:1: style.css .topbar / ::before,
+   ui.js bulbsDraw; the lit bulbs are a canvas from talkies-booth.js). The dim bulbs sit every 11px, the lit ones every
+   second place and step onto the next one every 0.7 s. ---------- */
+.tk {
+  --bulb-on: #ffe7a3;
+  --bulb-off: rgba(120, 82, 36, .95);
+  --bulb-off-rim: rgba(70, 44, 18, .6);
+  --bulb-pitch: 11px;
+  --bulb-off-dot: radial-gradient(circle, var(--bulb-off) 0 1.6px, var(--bulb-off-rim) 2.4px, transparent 3.2px);
+}
+
+.tk-marquee {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(16px, 1.6vw, 26px);
+  background: linear-gradient(180deg, #2a0a10, #160609);
+  border-bottom: 2px solid #b8862b;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+  pointer-events: none;
+}
+
+.tk-marquee::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  pointer-events: none;
+  background: var(--bulb-off-dot) calc(var(--bulb-pitch) / 2) 50% / var(--bulb-pitch) 8px repeat-x;
+}
+
+.tk-marquee > .bulbs {
+  max-width: none;
+  position: absolute;
+  left: 0;
+  bottom: -26px;
+  width: 100%;
+  height: 48px;
+  pointer-events: none;
+  display: block;
+}
+
+.tk__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  text-align: center;
+}
+
+.tk__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  max-width: 100%;
+  gap: clamp(0.9rem, 0.6rem + 1vw, 1.3rem);
+}
+
+.tk__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  color: var(--tk-gold);
+  font-family: var(--f-cinzel);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tk__dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #ff3b4f;
+  box-shadow: 0 0 10px #ff3b4f;
+}
+
+.tk__tag {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tk-text);
+  text-wrap: balance;
+}
+
+.tk__tag span {
+  white-space: nowrap;
+}
+
+.tk__tags {
+  justify-content: center;
+}
+
+.tag--tk {
+  background: rgb(233 185 73 / 0.06);
+  border-color: var(--tk-gold-soft);
+  color: var(--tk-gold);
+}
+
+/* the shadow sits on the wrapper: the notch mask would cut it off the button itself */
+.tk__cta {
+  filter: drop-shadow(0 0 22px rgb(233 185 73 / 0.3)) drop-shadow(0 12px 20px rgb(0 0 0 / 0.45));
+  transition: filter var(--dur-2) var(--ease-out);
+}
+
+.tk__cta:hover {
+  filter: drop-shadow(0 0 34px rgb(233 185 73 / 0.5)) drop-shadow(0 16px 24px rgb(0 0 0 / 0.5));
+}
+
+.btn--tk {
+  --btn-pad-x: 2.4em;
+  border-radius: 0;
+  background: linear-gradient(180deg, #f6d985 0%, var(--tk-gold) 55%, #c9982c 100%);
+  color: #2a1206;
+  font-family: var(--f-ticket);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 10px, #000 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #000 10.5px) right / 51% 100% no-repeat;
+}
+
+.btn--tk::after {
+  content: "";
+  position: absolute;
+  inset: 6px 18px;
+  border: 1.5px dashed rgb(42 18 6 / 0.35);
+  pointer-events: none;
+}
+
+.btn--tk:hover {
+  color: #2a1206;
+  background: linear-gradient(180deg, #fbe39d 0%, #f0c55c 55%, #d4a336 100%);
+}
+
+.btn--tk:focus-visible {
+  outline: none;
+}
+
+.btn--tk:focus-visible::after {
+  border: 2px solid #2a1206;
+}
+
+/* key visual: the game's own mode select, in a thin gold frame */
+.tk__shot {
+  width: min(100%, 680px);
+  margin: 0;
+  padding: 4px;
+  background: linear-gradient(160deg, rgb(233 185 73 / 0.6), rgb(233 185 73 / 0.12) 40%, rgb(233 185 73 / 0.5));
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55), 0 0 50px rgb(233 185 73 / 0.12);
+}
+
+.tk__shot img {
+  width: 100%;
+}
+
+/* ---------- Media slot (filled by _tools/talkies_medien.py) ------------------ */
+.tk__media {
+  display: grid;
+  gap: clamp(1rem, 0.8rem + 1vw, 1.6rem);
+  width: min(100%, 1040px);
+}
+
+@media (min-width: 960px) {
+  .tk__media--has-gallery {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.tk__trailer .sys-video__poster {
+  border-radius: 0;
+  box-shadow: 0 0 0 1px rgb(233 185 73 / 0.4), 0 24px 60px rgb(0 0 0 / 0.55);
+}
+
+.tk__trailer .sys-video__play {
+  border-radius: 0;
+}
+
+.tk__trailer .sys-video__note {
+  color: var(--tk-muted);
+}
+
+.tk-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-gallery__item {
+  display: block;
+  width: 100%;
+  padding: 3px;
+  overflow: hidden;
+  background: rgb(233 185 73 / 0.25);
+  cursor: zoom-in;
+  transition: background-color var(--dur-2), transform var(--dur-3) var(--ease-spring);
+}
+
+.tk-gallery__item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tk-gallery__item:hover,
+.tk-gallery__item:focus-visible {
+  background: var(--tk-gold);
+  transform: translateY(-2px);
+}
+
+/* until trailer and screenshots are there the slot stays empty (no "coming soon" box) */
+.tk__media--soon {
+  display: none;
+}
+
+/* ---------- The band on its cloud (pictures rendered from the game's own drawing) ----
+   Phones and tablets: it floats above the ticket. From 1280 px it flies in the free space
+   beside the title, now and then drifts off behind a curtain and comes back on the other
+   side as the other band (jazz and blues take turns, like in the game's lobby). */
+.tk-band {
+  position: relative;
+  z-index: 1;
+  width: clamp(190px, 56vw, 250px);
+  aspect-ratio: 480 / 272;
+  margin: -0.5rem auto -0.25rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tk-band__trip,
+.tk-band__float {
+  position: absolute;
+  inset: 0;
+}
+
+.tk-band__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.tk-band__img.is-on {
+  opacity: 1;
+}
+
+.tk-band__fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tk-band__note {
+  position: absolute;
+  bottom: 55%;
+  width: 22px;
+  height: 22px;
+  color: var(--tk-gold);
+  filter: drop-shadow(0 0 6px rgb(233 185 73 / 0.7));
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .tk-band {
+    position: absolute;
+    top: clamp(130px, 9.5vw, 200px);
+    left: calc(var(--tk-curtain) + 2vw);
+    width: clamp(200px, 17vw, 380px);
+    margin: 0;
+  }
+
+  .tk-band[data-side="right"] {
+    left: auto;
+    right: calc(var(--tk-curtain) + 2vw);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tk-band__float {
+    animation: tk-float 9s ease-in-out infinite;
+  }
+
+  .tk-band.is-poked .tk-band__float {
+    animation: tk-poke 650ms var(--ease-spring), tk-float 9s ease-in-out 650ms infinite;
+  }
+
+  .tk.is-off .tk-band__float {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes tk-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-1.5deg);
+  }
+  25% {
+    transform: translate(10px, -12px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-4px, -4px) rotate(2deg);
+  }
+  75% {
+    transform: translate(-12px, -14px) rotate(-0.5deg);
+  }
+}
+
+@keyframes tk-poke {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.06, 0.92) translateY(6px);
+  }
+  60% {
+    transform: scale(0.97, 1.04) translateY(-8px);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* ---------- In the booth: the record phase's booths (the game's style.css, scaled by --k) ----------
+   Aminius and VisionXXX record their lines: ON AIR lights up during a take, the silhouette moves with the voice
+   level, the other one looks over. The figures are drawn by the game's own code (talkies-booth.js). */
+.tk-booth {
+  --k: 2.6;
+  --line: #3b2226;
+  --surface-well: #12080a;
+  --surface-1: linear-gradient(180deg, #211215, #160b0d);
+  --glow-gold-top: radial-gradient(ellipse at 50% -10%, rgba(233, 185, 73, .1), transparent 60%);
+  --gold-line: rgba(233, 185, 73, .22);
+  --stage-light: radial-gradient(ellipse at 50% 30%, #f4e2b4 0%, #c9a464 50%, #5a4120 100%);
+  --inset-stage: inset 0 0 calc(26px * var(--k)) rgba(0, 0, 0, .5);
+  --inset-hi: inset 0 1px 0 rgba(255, 225, 160, .06);
+  --on-air: #ff3b4f;
+  --cream-soft: #e9d6a6;
+  width: 100%;
+}
+
+.tk-booth .booth {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.tk-booth .booth-zone {
+  padding: calc(8px * var(--k)) calc(10px * var(--k));
+  background: var(--glow-gold-top), var(--surface-1);
+  border: 1px solid var(--gold-line);
+  border-radius: calc(16px * var(--k) / 1.6);
+  box-shadow: var(--inset-hi), 0 14px 40px rgba(0, 0, 0, .45);
+}
+
+.tk-booth .booth-zone > small {
+  display: block;
+  margin-bottom: calc(14px * var(--k) / 1.4);
+  font: 800 calc(11px * var(--k) / 1.3) var(--f-cinzel);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  text-align: left;
+}
+
+.tk-booth .booth-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(6px * var(--k));
+}
+
+.tk-booth .booth-box {
+  --talk-c: oklch(from var(--c) .8 clamp(.11, c, .19) h);
+  --talk-c-soft: oklch(from var(--c) .8 clamp(.11, c, .19) h / .5);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: end;
+  gap: calc(4px * var(--k));
+  width: calc(84px * var(--k));
+  padding: 0 0 calc(6px * var(--k));
+  overflow: hidden;
+  background: var(--surface-well);
+  border: 1px solid var(--line);
+  border-radius: calc(12px * var(--k) / 1.4);
+  box-shadow: var(--inset-stage);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* no colour bar on top of the booths any more (6 Dec 2026, Hermann: the yellow and the turquoise line go) */
+.tk-booth .booth-box::before {
+  display: none;
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(3px * var(--k) / 1.4);
+  background: var(--c);
+  opacity: .9;
+}
+
+.tk-booth .booth-box.on-air {
+  border-color: var(--on-air);
+}
+
+.tk-booth .booth-box:has(.fig.talking) {
+  border-color: var(--talk-c);
+  box-shadow: 0 0 0 calc(2px * var(--k) / 1.4) var(--talk-c), 0 0 calc(14px * var(--k)) var(--talk-c-soft);
+}
+
+.tk-booth .booth-box:focus-visible {
+  outline: 3px solid var(--tk-gold);
+  outline-offset: 4px;
+}
+
+.tk-booth .booth-stage {
+  --fw: calc(46px * var(--k));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  background: var(--stage-light);
+  box-shadow: var(--inset-stage);
+}
+
+.tk-booth .on-air-lamp {
+  position: absolute;
+  z-index: 2;
+  top: calc(7px * var(--k));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: calc(2px * var(--k)) calc(6px * var(--k));
+  border-radius: calc(4px * var(--k));
+  background: #3a1f24;
+  color: #7a4a50;
+  font: 800 calc(10px * var(--k)) var(--f-sans);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.tk-booth .booth-box.on-air .on-air-lamp {
+  background: var(--on-air);
+  color: #fff;
+  box-shadow: 0 0 calc(12px * var(--k)) var(--on-air);
+  animation: tk-pulse 1.2s infinite;
+}
+
+@keyframes tk-pulse {
+  50% {
+    opacity: .5;
+  }
+}
+
+.tk-booth .booth-name {
+  z-index: 3;
+  max-width: 100%;
+  padding: 0 calc(6px * var(--k));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(11px * var(--k));
+  font-weight: 800;
+  color: var(--c);
+}
+
+/* the figures (style.css section 12) */
+.tk-booth .fig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(var(--fw), 86%);
+  min-width: 0;
+  max-width: none;
+  flex: 0 1 auto;
+  margin-top: calc(var(--fw) * .8);
+}
+
+.tk-booth .fig .fig-svg {
+  width: 100%;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, .6));
+  translate: 0 calc(var(--rise, 0%) * -1);
+  scale: var(--scale, 1);
+  transform-origin: 50% 100%;
+}
+
+.tk-booth .fig-svg {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 100 / 130;
+  color: #050505;
+  fill: currentColor;
+}
+
+.tk-booth .fig-still {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.tk-booth .fig-still .arm {
+  transform-origin: 76px 104px;
+  transform: rotate(98deg);
+}
+
+.tk-booth .arm2 {
+  transform-origin: 24px 104px;
+  transform: rotate(-98deg);
+}
+
+.tk-booth .fig-svg.drawn .fig-still {
+  visibility: hidden;
+}
+
+.tk-booth .fig-cv {
+  position: absolute;
+  left: -80cqw;
+  top: -60cqw;
+  width: 260cqw;
+  max-width: none; /* (the site's reset caps canvases at their box) */
+  height: 205cqw;
+  display: block;
+  pointer-events: none;
+}
+
+.tk-booth .fig-name {
+  display: none;
+}
+
+@media (max-width: 1099.98px) {
+  .tk-booth {
+    --k: 2.1;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .tk-booth {
+    --k: 1.65;
+  }
+}
+
+@media (max-width: 379.98px) {
+  .tk-booth {
+    --k: 1.4;
+  }
+}

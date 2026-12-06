@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__workfiles/
+
+Sitemap: https://pypegames.com/sitemap.xml

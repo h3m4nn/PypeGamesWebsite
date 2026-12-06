@@ -1,0 +1,1590 @@
+/* ==========================================================================
+   PypeGames – base: reset, typography, layout, shared components,
+   navigation (level select), footer (credits), XP bar.
+   Depends on tokens.css.
+   ========================================================================== */
+
+/* ---------- Reset -------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  background: var(--night-900);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: 100%;
+  line-height: var(--lh-body);
+  hanging-punctuation: first last;
+}
+
+/* core.js adds .is-smooth after the load event (the initial #fragment jump stays instant) */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-smooth {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-size: var(--fs-base);
+  overflow-x: clip;
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--night-700) 0%, transparent 60%),
+    var(--night-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:where(button, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+a {
+  color: var(--cyan-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+a:hover {
+  color: var(--cyan);
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h3 {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 800;
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--night-950);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0.1em 0.45em;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.85em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: var(--r-xs);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Utilities ---------------------------------------------------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sys-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: calc(var(--z-modal) + 1);
+  padding: 0.75em 1.1em;
+  border-radius: var(--r-sm);
+  background: var(--cyan);
+  color: var(--night-950);
+  font-weight: 800;
+  text-decoration: none;
+  translate: 0 -200%;
+  transition: translate var(--dur-2) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+.pixel {
+  font-family: var(--f-pixel);
+}
+
+.mono {
+  font-family: var(--f-mono);
+}
+
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  fill: currentColor;
+  flex: none;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.wrap--wide {
+  width: min(100% - 2 * var(--gutter), var(--max-wide));
+  margin-inline: auto;
+}
+
+.wrap--text {
+  width: min(100% - 2 * var(--gutter), var(--max-text));
+  margin-inline: auto;
+}
+
+.stack > * + * {
+  margin-top: var(--stack-gap, var(--space-4));
+}
+
+/* ---------- World shell & section headings ------------------------------ */
+.world {
+  position: relative;
+  padding-block: var(--section-pad);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* tighter seams between the worlds after Animal Clicking. Specificity 0,2,0 on purpose: it beats
+   the world files. Not for .hero/.ac (sunrise band and .ac-body own their spacing) and not for the
+   bottom of .cm (the mountain horizon) */
+.world:is(.pb, .loop, .log, .cm) {
+  padding-top: calc(var(--section-pad) * 0.7);
+}
+
+.world:is(.pb, .loop, .log) {
+  padding-bottom: calc(var(--section-pad) * 0.7);
+}
+
+/* ≥1024 the loop's stage list already ends with its own 8vh run-out (sections.css
+   .loop-stages padding-bottom), so the world itself only adds what is missing. If that
+   run-out goes, drop this rule again */
+@media (min-width: 1024px) {
+  .world:is(.loop) {
+    padding-bottom: max(var(--space-6), calc(var(--section-pad) * 0.7 - 8vh));
+  }
+}
+
+.world__head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.world__head--center {
+  justify-items: center;
+  text-align: center;
+}
+
+.world__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  width: fit-content;
+  font-family: var(--f-pixel);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--world-accent, var(--cyan));
+}
+
+.world__label::before {
+  content: "";
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .world__label::before {
+    animation: hud-blink 1.2s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes hud-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.world__title {
+  font-size: var(--fs-3xl);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.world__lead {
+  max-width: 60ch;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+
+.world__head--center .world__lead {
+  margin-inline: auto;
+}
+
+.hl {
+  color: var(--world-hl, var(--cyan));
+}
+
+/* ---------- Buttons ------------------------------------------------------ */
+.btn {
+  --btn-pad-y: 0.8em;
+  --btn-pad-x: 1.35em;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  border: 0;
+  border-radius: var(--r-md);
+  font-family: var(--f-sans);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    filter var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: var(--dur-1);
+}
+
+.btn .icon {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.btn--sm {
+  --btn-pad-y: 0.55em;
+  --btn-pad-x: 1em;
+  min-height: 44px;
+  font-size: var(--fs-xs);
+}
+
+.btn--lg {
+  --btn-pad-y: 1em;
+  --btn-pad-x: 1.8em;
+  min-height: 56px;
+  font-size: var(--fs-base);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, #7ffcff 0%, var(--cyan) 55%, #00c8d6 100%);
+  color: var(--night-950);
+  box-shadow:
+    var(--glow-cyan),
+    inset 0 -3px 0 rgb(0 0 0 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.btn--primary:hover {
+  color: var(--night-950);
+  box-shadow:
+    var(--glow-cyan-strong),
+    inset 0 -3px 0 rgb(0 0 0 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.btn--ghost {
+  background: rgb(255 255 255 / 0.04);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.btn--ghost:hover {
+  color: var(--ink);
+  background: var(--cyan-ghost);
+  box-shadow: inset 0 0 0 1px var(--cyan), var(--glow-cyan);
+}
+
+/* Animal Clicking wood plank (texture from the game UI, 9-slice) */
+.btn--wood {
+  --btn-pad-y: 0.2em;
+  --btn-pad-x: 0.75em;
+  min-height: 60px;
+  border: var(--wood-border, 18px) solid transparent;
+  border-radius: 0;
+  border-image: url("../img/ui/wood.png") var(--wood-slice, 30) fill / var(--wood-border, 18px) stretch;
+  background: none;
+  color: var(--ac-cream);
+  font-weight: 900;
+  font-size: var(--fs-base);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow:
+    0 2px 0 var(--ac-wood-dark),
+    0 0 2px var(--ac-wood-dark);
+  filter: drop-shadow(0 6px 0 rgb(43 18 4 / 0.45)) drop-shadow(0 14px 22px rgb(0 0 0 / 0.35));
+}
+
+.btn--wood:hover {
+  color: var(--ac-cream);
+  filter: brightness(1.1) drop-shadow(0 8px 0 rgb(43 18 4 / 0.45)) drop-shadow(0 18px 26px rgb(0 0 0 / 0.4));
+}
+
+.btn--wood:active {
+  filter: brightness(0.95) drop-shadow(0 2px 0 rgb(43 18 4 / 0.45));
+}
+
+.btn--wood .icon {
+  filter: drop-shadow(0 2px 0 var(--ac-wood-dark));
+}
+
+.btn--wood.btn--dark {
+  filter: brightness(0.62) drop-shadow(0 6px 0 rgb(43 18 4 / 0.45));
+}
+
+.btn--wood.btn--dark:hover {
+  filter: brightness(0.75) drop-shadow(0 8px 0 rgb(43 18 4 / 0.45));
+}
+
+.btn--wood .hl,
+.btn--wood em {
+  font-style: normal;
+  color: var(--ac-yellow);
+}
+
+/* Polybomber arcade button */
+.btn--arcade {
+  border-radius: 0;
+  background: var(--pb-red);
+  color: var(--pb-white);
+  font-family: var(--f-pixel);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    5px 5px 0 #000,
+    0 0 0 2px #000,
+    var(--glow-red);
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+.btn--arcade:hover {
+  color: #fff;
+  transform: translate(-2px, -2px);
+  background: #ff4646;
+}
+
+.btn--arcade:active {
+  transform: translate(3px, 3px);
+}
+
+/* clip-path cuts off an outside outline, so draw the focus ring inside */
+.btn--arcade:focus-visible {
+  outline: 3px solid var(--pb-yellow);
+  outline-offset: -7px;
+}
+
+.btn--arcade.btn--ghost {
+  background: transparent;
+  color: var(--pb-white);
+  box-shadow: inset 0 0 0 2px var(--pb-white);
+}
+
+/* ---------- Tags ---------------------------------------------------------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.45em 0.75em;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--line);
+  background: var(--cyan-ghost);
+  color: var(--cyan-soft);
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag--ac {
+  background: rgb(74 35 9 / 0.55);
+  border-color: rgb(255 243 214 / 0.28);
+  color: var(--ac-cream);
+}
+
+.tag--pb {
+  background: rgb(255 43 43 / 0.12);
+  border-color: rgb(255 43 43 / 0.4);
+  color: #ff9a9a;
+}
+
+/* ---------- Cards & HUD frame ------------------------------------------- */
+.card {
+  position: relative;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-2);
+}
+
+.hud-frame {
+  position: relative;
+  --hud-c: var(--world-accent, var(--cyan));
+  --hud-s: 18px;
+  --hud-w: 2px;
+}
+
+.hud-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--hud-c) 0 0) top left / var(--hud-s) var(--hud-w) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) top left / var(--hud-w) var(--hud-s) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) top right / var(--hud-s) var(--hud-w) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) top right / var(--hud-w) var(--hud-s) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) bottom left / var(--hud-s) var(--hud-w) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) bottom left / var(--hud-w) var(--hud-s) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) bottom right / var(--hud-s) var(--hud-w) no-repeat,
+    linear-gradient(var(--hud-c) 0 0) bottom right / var(--hud-w) var(--hud-s) no-repeat;
+  filter: drop-shadow(0 0 4px var(--hud-c));
+}
+
+/* ---------- Reveal on scroll -------------------------------------------- */
+.js .reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    translate var(--dur-4) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    translate: none;
+    transition: opacity var(--dur-2) linear;
+  }
+}
+
+/* ---------- XP bar (scroll progress) ------------------------------------ */
+.sys-xp {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: calc(var(--z-nav) + 1);
+  height: 3px;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.sys-xp__fill {
+  height: 100%;
+  transform: scaleX(var(--xp, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--ac-yellow) 38%, var(--ac-pink) 55%, var(--pb-red) 72%, var(--cyan) 100%);
+  background-size: 100vw 100%;
+  box-shadow: 0 0 10px rgb(0 240 255 / 0.6);
+}
+
+/* ---------- World strip: "WORLD n · … · LOADED ✓" (core.js, once per world) */
+.world-strip {
+  position: fixed;
+  top: var(--nav-h);
+  left: 50%;
+  z-index: calc(var(--z-nav) - 1);
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: 0.45em 1em;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--strip-c, var(--cyan)) 60%, transparent);
+  border-top: 0;
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+  background: rgb(1 12 14 / 0.88);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.35), 0 0 14px color-mix(in srgb, var(--strip-c, var(--cyan)) 22%, transparent);
+  color: var(--strip-c, var(--cyan));
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  /* parked under the nav and invisible (the nav is translucent) */
+  translate: -50% -110%;
+  visibility: hidden;
+  transition:
+    translate 260ms var(--ease-out),
+    visibility 0s linear 260ms;
+}
+
+.world-strip.is-in {
+  translate: -50% 0;
+  visibility: visible;
+  transition:
+    translate 260ms var(--ease-out),
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-strip {
+    display: none;
+  }
+}
+
+/* ---------- Navigation: level select ------------------------------------ */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  height: var(--nav-h);
+  transition:
+    background-color var(--dur-3) var(--ease-out),
+    box-shadow var(--dur-3) var(--ease-out),
+    -webkit-backdrop-filter var(--dur-3) var(--ease-out),
+    backdrop-filter var(--dur-3) var(--ease-out);
+}
+
+.nav.is-scrolled {
+  background: rgb(2 18 21 / 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 1px 0 var(--line), 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+/* backdrop-filter would turn the nav into the containing block of the
+   fixed full-screen menu, so drop it while the menu is open */
+.nav.is-open {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding-block: 8px;
+  border-radius: var(--r-sm);
+}
+
+.nav__brand img {
+  width: auto;
+  height: clamp(18px, 1.2rem + 0.4vw, 26px);
+  filter: drop-shadow(0 0 8px rgb(0 240 255 / 0.45));
+}
+
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: clamp(0.25rem, 1vw, 1rem);
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  padding: 0.5em 0.7em;
+  border-radius: var(--r-sm);
+  color: var(--ink-dim);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--ink);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0.7em;
+  right: 0.7em;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav__num {
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  color: var(--cyan);
+  opacity: 0.8;
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.nav__icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  color: var(--ink-dim);
+  transition: color var(--dur-2), background-color var(--dur-2);
+}
+
+.nav__icon-btn:hover,
+.nav__icon-btn[aria-pressed="true"] {
+  color: var(--cyan);
+  background: var(--cyan-ghost);
+}
+
+.nav__icon-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* dev console opener: phones have no backquote key and a full nav row (the level select has it) */
+.nav__console {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav__console {
+    display: inline-grid;
+  }
+}
+
+/* desktop: hovering shows the key that opens it */
+@media (min-width: 1024px) and (hover: hover) {
+  .nav__console::after {
+    content: "`";
+    content: "`" / "";
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    min-width: 2em;
+    padding: 0.2em 0.45em 0.25em;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--r-xs);
+    background: var(--glass-strong);
+    color: var(--ink);
+    font-family: var(--f-pixel);
+    font-size: var(--fs-2xs);
+    line-height: 1.2;
+    text-align: center;
+    opacity: 0;
+    translate: -50% -4px;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      translate var(--dur-2) var(--ease-out);
+  }
+
+  .nav__console:hover::after,
+  .nav__console:focus-visible::after {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+.nav__badge {
+  position: absolute;
+  top: 2px;
+  right: -2px;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--ac-yellow);
+  color: var(--night-950);
+  font-family: var(--f-pixel);
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: var(--glow-yellow);
+}
+
+.nav__cta {
+  display: none;
+}
+
+.nav__burger {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+}
+
+.nav__burger-lines {
+  position: relative;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: background-color var(--dur-2);
+}
+
+.nav__burger-lines::before,
+.nav__burger-lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.nav__burger-lines::before {
+  transform: translateY(-7px);
+}
+
+.nav__burger-lines::after {
+  transform: translateY(7px);
+}
+
+.nav.is-open .nav__burger-lines {
+  background: transparent;
+}
+
+.nav.is-open .nav__burger-lines::before {
+  transform: rotate(45deg);
+}
+
+.nav.is-open .nav__burger-lines::after {
+  transform: rotate(-45deg);
+}
+
+/* Full-screen level select (mobile/tablet) */
+.nav__menu {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  align-content: center;
+  /* "safe": on short screens (320x640) a centered list overflowed at the top, under the bar, unreachable */
+  align-content: safe center;
+  padding: calc(var(--nav-h) + 1rem) var(--gutter) 2rem;
+  overflow-y: auto;
+  background:
+    linear-gradient(rgb(0 240 255 / 0.05) 1px, transparent 1px) 0 0 / 100% 32px,
+    radial-gradient(120% 80% at 50% 0%, var(--night-700), var(--night-950) 70%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    visibility 0s linear var(--dur-3);
+}
+
+.nav.is-open .nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.nav__menu-title {
+  margin-bottom: var(--space-5);
+  font-family: var(--f-pixel);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-hud);
+  color: var(--cyan);
+}
+
+.nav__menu-list {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.nav__menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: 0.55em 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: clamp(1.6rem, 1.1rem + 3vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav__menu-link .nav__num {
+  font-size: var(--fs-sm);
+}
+
+.nav__menu-link:hover {
+  color: var(--cyan);
+}
+
+.nav__menu-link::after {
+  content: "▶";
+  content: "▶" / ""; /* decorative: kept out of the link name */
+  margin-left: auto;
+  font-family: var(--f-pixel);
+  font-size: 0.5em;
+  color: var(--cyan);
+  opacity: 0;
+  translate: -8px 0;
+  transition: opacity var(--dur-2), translate var(--dur-2) var(--ease-out);
+}
+
+.nav__menu-link:hover::after,
+.nav__menu-link:focus-visible::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.nav__menu-cta {
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav.is-open .nav__menu-list > li {
+    animation: menu-in var(--dur-4) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 50ms + 80ms);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+@media (min-width: 480px) {
+  .nav__cta {
+    display: inline-flex;
+  }
+}
+
+/* below 1100 the level select is the navigation: the empty desktop landmark goes away */
+.nav__primary {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  /* auto margins center the links between logo and actions (the actions end at the right edge) */
+  .nav__primary {
+    display: block;
+    margin-inline: auto;
+  }
+
+  .nav__links {
+    display: flex;
+  }
+
+  .nav__burger,
+  .nav__menu {
+    display: none;
+  }
+
+  .nav__actions {
+    margin-left: 0;
+  }
+}
+
+/* 1100–1279: logo + five links + actions overflowed the row (the Wishlist CTA was cut off at
+   1100). The console opener steps back (backquote, footer and level select still open it) and
+   the decorative level numbers go */
+@media (min-width: 1100px) and (max-width: 1279.98px) {
+  .nav__console,
+  .nav__link .nav__num {
+    display: none;
+  }
+}
+
+/* short landscape phones (740x360, 844x390): the whole level select fits without scrolling */
+@media (max-height: 540px) and (orientation: landscape) {
+  .nav__menu {
+    padding-top: calc(var(--nav-h) + 8px);
+    padding-bottom: var(--space-3);
+  }
+
+  .nav__menu-title {
+    margin-bottom: var(--space-2);
+  }
+
+  .nav__menu-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    row-gap: 0;
+  }
+
+  .nav__menu-link {
+    min-height: 44px;
+    padding-block: 0.35em;
+    font-size: clamp(1.05rem, 5vh, 1.5rem);
+  }
+
+  .nav__menu-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .nav__menu-cta .btn {
+    --btn-pad-y: 0.5em;
+    --btn-pad-x: 1em;
+    min-height: 44px;
+    font-size: var(--fs-sm);
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) and (min-width: 720px) {
+  .nav__menu-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Footer: credits screen -------------------------------------- */
+.footer {
+  position: relative;
+  /* the top spacing comes from the credits block */
+  padding-block: 0 var(--space-6);
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgb(0 240 255 / 0.07), transparent 60%),
+    var(--night-950);
+  color: var(--ink-dim);
+  font-size: var(--fs-sm);
+}
+
+/* end screen: film credits, "Thanks for playing.", CONTINUE? */
+.footer__credits {
+  width: min(100% - 2 * var(--gutter), 44rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  text-align: center;
+}
+
+.footer__credits-title {
+  margin-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  font-family: var(--f-pixel);
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-shadow: 0 0 14px rgb(0 240 255 / 0.45);
+}
+
+.footer__credits-list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.footer__credit {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.footer__credit dt {
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan-soft);
+}
+
+.footer__credit dd {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .footer__credits-list {
+    gap: var(--space-4);
+  }
+
+  .footer__credit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: baseline;
+    column-gap: 1.25rem;
+  }
+
+  .footer__credit dt {
+    text-align: right;
+  }
+
+  .footer__credit dd {
+    text-align: left;
+  }
+}
+
+.footer__thanks {
+  margin-top: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  font-size: var(--fs-base);
+  color: var(--ink-dim);
+}
+
+.footer__continue-q {
+  margin-top: var(--space-2);
+  font-family: var(--f-pixel);
+  font-size: var(--fs-xl);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--ac-yellow);
+  text-shadow: 0 0 16px rgb(255 227 71 / 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer__continue-q {
+    animation: footer-continue-blink 1.1s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes footer-continue-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* reduced motion: the credits stand still (no staggered roll-in) */
+@media (prefers-reduced-motion: reduce) {
+  .js .footer__credit.reveal {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.footer__continue {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* 320–400 px: the long Steam label must not push the page wider */
+@media (max-width: 399.98px) {
+  .footer__continue .btn {
+    --btn-pad-x: 1.1em;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* the link columns sit below the credits, behind a hairline */
+.footer__credits + .footer__grid {
+  padding-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.footer__brand img {
+  width: min(260px, 70vw);
+  height: auto;
+  filter: drop-shadow(0 0 12px rgb(0 240 255 / 0.35));
+}
+
+.footer__tagline {
+  margin-top: var(--space-4);
+  max-width: 34ch;
+}
+
+.footer__heading {
+  margin-bottom: var(--space-3);
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.footer__links {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.footer__links a,
+.footer__links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  color: var(--ink-dim);
+  text-decoration: none;
+  text-align: left;
+}
+
+.footer__links a:hover,
+.footer__links button:hover {
+  color: var(--cyan);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* footer: always an even 4 + 4 block instead of a ragged wrap */
+.footer .socials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 46px));
+  gap: var(--space-3);
+}
+
+.social {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    color var(--dur-2),
+    background-color var(--dur-2),
+    box-shadow var(--dur-2),
+    transform var(--dur-2) var(--ease-spring);
+}
+
+.social:hover {
+  color: var(--night-950);
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-3px);
+}
+
+.social .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+}
+
+.footer__bottom a {
+  color: var(--ink-dim);
+}
+
+.footer__bottom a:hover {
+  color: var(--cyan);
+}
+
+.footer__respawn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  font-family: var(--f-pixel);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+/* three columns: the socials get their own full row instead of wrapping 4+4 under the logo */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .footer__grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .footer__grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  }
+}
+
+/* ---------- Compact version: footer without the socials column ----------- */
+@media (min-width: 768px) {
+  .footer__grid,
+  .footer__grid:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+
+  .footer__grid > :nth-child(3):last-child {
+    grid-column: auto;
+  }
+}
+
+/* no credits block in the compact version: the footer brings its own top spacing */
+.footer > .footer__grid:first-child {
+  padding-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+/* ---------- Compact version (Oct 2026): nav = centred links only ------------------ */
+.nav--compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav--compact .nav__primary {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.nav--compact .nav__links {
+  display: flex;
+  justify-content: safe center;
+  gap: clamp(0.1rem, 1vw, 1rem);
+  margin: 0;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav--compact .nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 599.98px) {
+  .nav--compact .nav__links {
+    gap: 0;
+    padding: 0 6px;
+  }
+
+  .nav--compact .nav__link {
+    padding: 0.5em 0.5em;
+    font-size: 0.8125rem;
+  }
+
+  .nav--compact .nav__link::after {
+    left: 0.5em;
+    right: 0.5em;
+  }
+}
+
+@media (max-width: 459.98px) {
+  .nav--compact .nav__the {
+    display: none;
+  }
+
+  .nav--compact .nav__link {
+    padding: 0.5em 0.42em;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .nav--compact .nav__link {
+    padding: 0.5em 0.34em;
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- Compact nav v2 (24 Oct 2026): HUD type like "Our games", no stray gap ---------- */
+.nav--compact .nav__link {
+  gap: 0; /* "The" + "Talkies" are one word group, the flex gap made it "The  Talkies" */
+  padding: 0.5em 0.95em;
+  border-radius: 0;
+  color: rgb(232 251 253 / 0.8);
+  font-family: var(--f-pixel);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 2px #010c0e, 0 1px 10px rgb(1 12 14 / 0.9);
+  transition: color var(--dur-2) var(--ease-out), text-shadow var(--dur-2) var(--ease-out);
+}
+
+.nav--compact .nav__link:hover,
+.nav--compact .nav__link.is-active {
+  color: var(--cyan);
+  text-shadow: 0 0 2px #010c0e, 0 0 12px rgb(0 240 255 / 0.55);
+}
+
+.nav--compact .nav__link::after {
+  left: 0.95em;
+  right: calc(0.95em + 0.14em); /* tracking leaves space after the last letter */
+  bottom: 8px;
+  border-radius: 0;
+  transform-origin: 50% 50%;
+}
+
+@media (max-width: 759.98px) {
+  .nav--compact .nav__links {
+    gap: 0;
+    padding: 0 4px;
+  }
+
+  .nav--compact .nav__link {
+    padding: 0.5em 0.55em;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .nav--compact .nav__link::after {
+    left: 0.55em;
+    right: calc(0.55em + 0.08em);
+  }
+}
+
+/* phones: the pixel font gets unreadable this small, so the plain sans takes over */
+@media (max-width: 599.98px) {
+  .nav--compact .nav__link {
+    padding: 0.5em 0.5em;
+    font-family: var(--f-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .nav--compact .nav__link::after {
+    left: 0.5em;
+    right: 0.5em;
+  }
+}
+
+@media (max-width: 459.98px) {
+  .nav--compact .nav__link {
+    padding: 0.5em 0.42em;
+    font-size: 0.78rem;
+  }
+
+  .nav--compact .nav__link::after {
+    left: 0.42em;
+    right: 0.42em;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .nav--compact .nav__link {
+    padding: 0.5em 0.32em;
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- HUD heading (24 Oct 2026): cyan pixel caps between two light lines -------------
+   "Our games" in the hero and "Join us" at the end. */
+.hud-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  font-family: var(--f-pixel);
+  font-size: clamp(0.85rem, 0.7rem + 0.4vw, 1.1rem);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-shadow: 0 0 2px #010c0e, 0 0 14px rgb(0 240 255 / 0.55);
+}
+
+/* the tracking (and the last glyph's side bearing) leaves space after the text: pull it back, so
+   both rules sit at the same distance */
+.hud-title > span {
+  margin-right: -0.45em;
+}
+
+.hud-title::before,
+.hud-title::after {
+  content: "";
+  width: clamp(36px, 8vw, 140px);
+  height: 2px;
+  background: linear-gradient(90deg, rgb(0 240 255 / 0), var(--cyan));
+  box-shadow: 0 0 8px rgb(0 240 255 / 0.7);
+}
+
+.hud-title::after {
+  background: linear-gradient(270deg, rgb(0 240 255 / 0), var(--cyan));
+}

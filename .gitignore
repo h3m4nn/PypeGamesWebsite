@@ -1,0 +1,20 @@
+# local tooling
+.claude/
+__pycache__/
+# QA output (screenshots, reports) – regenerate with node _tools/qa/qa.mjs
+_tools/qa/before/
+_tools/qa/out*/
+_tools/qa/tmp*/
+# build scaffolding
+_tools/fragments/
+# builder test pages
+_harness-*.html
+# QA output in nested review folders (screenshots, reports)
+_tools/qa/**/out*/
+_tools/qa/**/*.png
+!_tools/qa/showcase/*.png
+# export for the Wolkenschanze upload (python _tools/wolkenschanze.py)
+_tools/export/
+
+# internal tooling, content brief, QA and asset scripts: stays local, the repo is public (6 Dec 2026)
+_tools/

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   PypeGames – Design tokens
+   Single source of truth for colors, type, spacing, motion and layers.
+   Every other stylesheet uses these variables; never hard-code brand colors.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, SIL OFL 1.1, see assets/fonts/LICENSES) --- */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/noto-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/noto-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/noto-sans-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/noto-sans-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/monocraft-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/monocraft-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- World 0: the studio (teal night, from the mountain art) ---- */
+  --night-950: #010c0e;
+  --night-900: #021417;
+  --night-850: #031b20;
+  --night-800: #04242a;
+  --night-700: #063540;
+  --night-600: #0a4a55;
+  --night-500: #0f6a73;
+  --teal-400: #10a9ad;
+  --teal-300: #2fd0cf;
+  --cyan: #00f0ff;          /* logo cyan, slightly tamed for screens */
+  --cyan-pure: #00ffff;     /* the exact logo color, use sparingly */
+  --cyan-soft: #8af8ff;
+  --cyan-ghost: rgb(0 240 255 / 0.12);
+
+  --ink: #e8fbfd;           /* main text on dark */
+  --ink-dim: #a7c8cc;       /* secondary text, AA on --night-900 */
+  --ink-mute: #6f9196;      /* captions / disabled, large text only */
+  --line: rgb(138 248 255 / 0.14);
+  --line-strong: rgb(138 248 255 / 0.32);
+  --glass: rgb(2 20 23 / 0.72);
+  --glass-strong: rgb(2 16 19 / 0.88);
+
+  /* ---------- World 1: Animal Clicking (sunset island, wood UI) -------- */
+  --ac-sun: #ff9b3d;
+  --ac-peach: #ffc27a;
+  --ac-pink: #ff6f9c;
+  --ac-magenta: #c94fd8;
+  --ac-violet: #5b3cc4;
+  --ac-indigo: #2c1f7a;
+  --ac-yellow: #ffe347;     /* logo yellow, highlight words */
+  --ac-grass: #6fd23c;
+  --ac-grass-dark: #2f7d16;
+  --ac-bar: #2ec246;        /* in-game progress bar green */
+  --ac-wood: #8a4f24;
+  --ac-wood-light: #b8743a;
+  --ac-wood-dark: #4a2309;
+  --ac-cream: #fff3d6;      /* text on wood */
+  --ac-dialog: #fdf3e4;     /* Eisenhowler dialog box fill */
+  --ac-dialog-border: #371b0e;
+  --ac-dialog-ink: #2c211c;
+  /* in-game UI (toolbar tiles, counters, menu icons), sampled from the Unity UI sprites; on :root because the
+     lightbox dialog lives outside .ac (5 Dec 2026) */
+  --ac-ui-tile: #512e1a;     /* toolbar tile */
+  --ac-ui-tile-hi: #683e26;  /* toolbar tile, hovered */
+  --ac-ui-rim: #8d583f;      /* tile top rim */
+  --ac-ui-inset: #2c1609;    /* tile bottom inset, counter slot */
+  --ac-ui-trough: #381c0f;   /* empty progress bar */
+  --ac-ui-green: #33c834;    /* progress bar fill */
+  --ac-ui-ext: #d8dadc;      /* grey extrusion behind the white menu icons */
+  --ac-drop: rgb(30 10 2 / 0.45);
+
+  /* ---------- World 2: Polybomber (neon void, arcade) ------------------ */
+  --pb-void: #0a0a0f;
+  --pb-space: #1c1b29;      /* screenshot background */
+  --pb-red: #ff2b2b;
+  --pb-red-glow: rgb(255 43 43 / 0.55);
+  --pb-blue: #2f6bff;
+  --pb-yellow: #ffd23f;
+  --pb-white: #f6f6f6;
+  --pb-purple: #8a5cff;
+
+  /* ---------- Typography ------------------------------------------------- */
+  --f-sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-pixel: "Monocraft", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --fs-2xs: 0.6875rem;                                    /* 11px HUD micro labels */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
+  --fs-2xl: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
+  --fs-3xl: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+  --fs-4xl: clamp(3rem, 1.8rem + 6vw, 7.5rem);
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+  --tracking-hud: 0.08em;
+
+  /* ---------- Spacing & layout ------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+  --max-wide: 1480px;
+  --max-text: 64ch;
+  --section-pad: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --nav-h: 64px;
+
+  /* ---------- Shape, depth, glow ----------------------------------------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  --shadow-1: 0 2px 8px rgb(0 0 0 / 0.35);
+  --shadow-2: 0 10px 30px rgb(0 0 0 / 0.45);
+  --shadow-3: 0 24px 70px rgb(0 0 0 / 0.55);
+  --glow-cyan: 0 0 10px rgb(0 240 255 / 0.55), 0 0 32px rgb(0 240 255 / 0.22);
+  --glow-cyan-strong: 0 0 14px rgb(0 255 255 / 0.85), 0 0 44px rgb(0 255 255 / 0.35);
+  --glow-yellow: 0 0 14px rgb(255 227 71 / 0.6), 0 0 40px rgb(255 155 61 / 0.3);
+  --glow-red: 0 0 12px rgb(255 43 43 / 0.75), 0 0 40px rgb(255 43 43 / 0.3);
+
+  /* ---------- Motion ------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 800ms;
+  --dur-5: 1400ms;
+
+  /* ---------- Layers ------------------------------------------------------ */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-sticky: 50;
+  --z-nav: 100;
+  --z-menu: 200;
+  --z-toast: 900;
+  --z-console: 950;
+  --z-modal: 1000;
+  --z-cursor: 1100;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 72px;
+  }
+}
