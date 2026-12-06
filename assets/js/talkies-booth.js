@@ -614,7 +614,7 @@ const pById = () => null; // (lookOf's default look: the site passes the look it
 
 const CAST = [
   { id: "b25c301e71", name: "Aminius", color: "#ffb547", look: { hair: 3, head: 15, neck: 0, body: 5, extra: 7, size: 4 } },
-  { id: "VisionXXX", name: "VisionXXX", color: "#4fc3f7", look: lookOf("VisionXXX", null) },
+  { id: "VisionXXX", name: "Visionxxx", color: "#4fc3f7", look: lookOf("VisionXXX", null) },
 ];
 
 // figureHTML, with the name and colour given (the game takes them from the player)
