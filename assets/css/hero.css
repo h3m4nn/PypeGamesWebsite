@@ -1380,3 +1380,90 @@
     width: min(100%, 600px);
   }
 }
+
+/* ---------- Touch screens: scroll parallax without the jiggle (6 Dec 2026, Hermann) ----------
+   On phones the page scrolls on the compositor while the JS scroll handler sets --hero-s a frame later, so logo,
+   subtitle and the sky shook back and forth. On touch screens the scroll part leaves the JS: where scroll timelines
+   exist it runs as a view-timeline animation (in step with the finger), elsewhere the layers simply scroll along. */
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse),
+  (prefers-reduced-motion: no-preference) and (hover: none) {
+  .hero__layer--sky {
+    translate:
+      calc(var(--hero-mx, 0) * -6px)
+      calc(var(--hero-my, 0) * -4px + var(--hero-dy));
+  }
+
+  .hero__stars {
+    translate:
+      calc(var(--hero-mx, 0) * -10px)
+      calc(var(--hero-my, 0) * -6px);
+  }
+
+  .hero__logo {
+    translate:
+      calc(var(--hero-mx, 0) * -16px)
+      calc(var(--hero-my, 0) * -9px);
+  }
+
+  .hero__layer--mountains {
+    translate:
+      calc(var(--hero-mx, 0) * -26px)
+      calc(var(--hero-my, 0) * -12px + var(--hero-dy));
+  }
+}
+
+@supports (animation-timeline: view()) and (timeline-scope: none) {
+  @media (prefers-reduced-motion: no-preference) and (pointer: coarse),
+    (prefers-reduced-motion: no-preference) and (hover: none) {
+    /* exit-crossing 0 … 100 % = 0 … hero height scrolled past the hero top, the same as --hero-s / --hero-p */
+    .hero {
+      view-timeline: --hero-tl block;
+      view-timeline-inset: 0; /* not the nav's scroll-padding: the range must start at the real top */
+    }
+
+    .hero__layer--sky,
+    .hero__stars,
+    .hero__layer--mountains,
+    .hero__logo {
+      animation-duration: 1ms; /* Firefox wants a duration; the timeline replaces it */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero-tl;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    .hero__layer--sky { animation-name: hero-tl-sky; }
+    .hero__stars { animation-name: hero-tl-stars; }
+    .hero__layer--mountains { animation-name: hero-tl-mountains; }
+    .hero__logo { animation-name: hero-tl-logo; }
+
+    /* the start pulse still plays on top of the scroll animation */
+    .hero.is-started .hero__logo {
+      animation: hero-start-pulse 320ms var(--ease-out), hero-tl-logo 1ms linear both;
+      animation-timeline: auto, --hero-tl;
+      animation-range: normal, exit-crossing 0% exit-crossing 100%;
+    }
+  }
+}
+
+@keyframes hero-tl-sky {
+  from { transform: none; }
+  to { transform: translateY(calc(var(--hero-h, 100svh) * 0.55)); }
+}
+
+@keyframes hero-tl-stars {
+  from { transform: none; }
+  to { transform: translateY(calc(var(--hero-h, 100svh) * 0.52)); }
+}
+
+@keyframes hero-tl-mountains {
+  from { transform: none; }
+  to { transform: translateY(calc(var(--hero-h, 100svh) * 0.32)); }
+}
+
+/* the logo sets behind the ridge and is gone at 1 / 2.4 of the way, as on the desktop */
+@keyframes hero-tl-logo {
+  0% { transform: none; opacity: 1; }
+  41.67% { opacity: 0; }
+  100% { transform: translateY(calc(var(--hero-h, 100svh) * 0.62)); opacity: 0; }
+}

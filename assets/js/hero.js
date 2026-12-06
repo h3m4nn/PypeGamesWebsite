@@ -122,6 +122,7 @@
   function measure() {
     state.heroW = hero.clientWidth;
     state.heroH = hero.clientHeight;
+    hero.style.setProperty("--hero-h", state.heroH + "px"); // for the touch-screen scroll timeline (hero.css)
     var r = hero.getBoundingClientRect();
     state.heroTop = r.top + (window.pageYOffset || document.documentElement.scrollTop || 0);
   }
